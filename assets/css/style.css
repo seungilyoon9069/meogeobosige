@@ -142,8 +142,9 @@ body.menu-open{overflow:hidden}
 .hero-veil{
   position:absolute;inset:0;
   background:
-    linear-gradient(180deg,rgba(18,16,13,.72) 0%,rgba(18,16,13,.34) 22%,rgba(18,16,13,.18) 40%,rgba(18,16,13,.42) 66%,rgba(18,16,13,.86) 100%),
-    radial-gradient(120% 80% at 20% 100%,rgba(18,16,13,.55),transparent 60%);
+    linear-gradient(90deg,rgba(16,14,12,.66) 0%,rgba(16,14,12,.42) 38%,rgba(16,14,12,.1) 72%,rgba(16,14,12,0) 100%),
+    linear-gradient(180deg,rgba(18,16,13,.62) 0%,rgba(18,16,13,.24) 24%,rgba(18,16,13,.16) 42%,rgba(18,16,13,.5) 74%,rgba(18,16,13,.86) 100%),
+    radial-gradient(120% 80% at 20% 100%,rgba(18,16,13,.5),transparent 60%);
 }
 .site-head:not(.is-scrolled)::before{
   content:"";position:absolute;inset:0 0 auto;height:calc(var(--head-h) + 60px);pointer-events:none;
