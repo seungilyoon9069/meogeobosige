@@ -181,6 +181,9 @@ body.menu-open{overflow:hidden}
 }
 .hero-scroll i{display:block;width:1px;height:54px;background:linear-gradient(rgba(246,242,234,.7),transparent);animation:scrollLine 2.6s var(--ease) infinite}
 @keyframes scrollLine{0%{transform:scaleY(.2);transform-origin:top}60%,100%{transform:scaleY(1);transform-origin:top;opacity:.2}}
+@media(max-width:767px){
+  .hero-media img{object-position:50% 62%}
+}
 @media(min-width:900px){
   .hero{padding-bottom:110px}
   .hero-scroll{display:flex}
