@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모바일 미리보기</title>
+<style>
+  html,body{margin:0;background:#ded8cc;font-family:sans-serif}
+  .bar{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#1F1D1A;color:#F6F2EA;font-size:13px;position:sticky;top:0;z-index:5}
+  .bar button{background:#B89352;border:0;color:#1B1710;padding:6px 12px;font-size:12px;cursor:pointer}
+  .stage{padding:16px}
+  iframe{width:390px;height:844px;border:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span>390 × 844 모바일 미리보기</span>
+  <button data-y="0">TOP</button>
+  <button data-y="700">히어로</button>
+  <button data-y="1500">인트로</button>
+  <button data-y="2400">품목</button>
+  <button data-y="3400">수율</button>
+  <button data-y="4400">가이드</button>
+  <button data-y="5400">스토리</button>
+  <button data-y="6400">주문</button>
+  <button data-y="7400">방문</button>
+  <button data-y="8400">푸터</button>
+</div>
+<div class="stage">
+  <iframe id="f" src="../index.html?qa=1" title="미리보기"></iframe>
+</div>
+<script>
+  var f = document.getElementById('f');
+  document.querySelectorAll('.bar button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      f.contentWindow.scrollTo({ top: Number(b.dataset.y), behavior: 'instant' });
+    });
+  });
+</script>
+</body>
+</html>
