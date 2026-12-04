@@ -23,6 +23,8 @@
     menuBtn.setAttribute('aria-label', '메뉴 열기');
     mobileMenu.classList.remove('is-open');
     document.body.classList.remove('menu-open');
+    head.classList.remove('menu-active');
+    onScroll();
   };
   menuBtn.addEventListener('click', function () {
     var open = menuBtn.getAttribute('aria-expanded') === 'true';
@@ -32,6 +34,8 @@
       menuBtn.setAttribute('aria-label', '메뉴 닫기');
       mobileMenu.classList.add('is-open');
       document.body.classList.add('menu-open');
+      head.classList.add('menu-active');
+      head.classList.add('is-scrolled');
     }
   });
   $$('a', mobileMenu).forEach(function (a) { a.addEventListener('click', closeMenu); });
