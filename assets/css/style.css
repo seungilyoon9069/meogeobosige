@@ -73,17 +73,17 @@ button, input, select { font: inherit; }
   }
 }
 
-/* Header — Transparent Coastline Glass at Top, Deep-Sea Glass on Scroll */
+/* Header — 100% Pure Transparent over Coastline at Top, Deep-Sea Glass on Scroll */
 .site-head {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 60;
-  background: rgba(244, 250, 253, 0.44);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(6, 34, 54, 0.08);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
   color: #062236;
-  transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+  transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, backdrop-filter 0.28s ease;
 }
 .site-head .brand-ko { color: #062236; transition: color 0.25s ease; }
 .site-head .brand-en { color: #0b688c; transition: color 0.25s ease; }
@@ -98,6 +98,8 @@ button, input, select { font: inherit; }
 
 .site-head.scrolled {
   background: rgba(6, 22, 38, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(155, 224, 245, 0.16);
   color: #ffffff;
 }
