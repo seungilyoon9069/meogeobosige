@@ -8,7 +8,7 @@
 <meta name="description" content="수입사 노르코아쿠아월드 직거래 대게·킹크랩·홍게. 대형 활수조와 스팀 자숙 라인을 거쳐 전국으로 보냅니다. 보장 수율 70%, 미달 시 100% 전액 환불.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="먹어보시게 — 살로만 승부하는 대게·킹크랩·홍게">
-<meta property="og:description" content="보장 수율 70% · 미달 시 100% 전액 환불. 대형 활수조 직수입, 스팀 자숙 라인, 전국 직배송.">
+<meta property="og:description" content="보장 수율 70% · 미달 시 100% 전액 환불. 대형 활수조 직수입, 스팀 자숙 라인, 스마트스토어·쿠팡 공식 판매.">
 <meta property="og:image" content="https://seungilyoon9069.github.io/meogeobosige/assets/img/og.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20">
+<link rel="stylesheet" href="assets/css/style.css?v=21">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +40,6 @@
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
 
-<!-- 당일 출고 마감 카운트다운 배너 -->
 <div class="dispatch-bar" id="dispatchBar">
   <div class="wrap dispatch-inner">
     <span class="dispatch-dot"></span>
@@ -55,17 +54,14 @@
       <span class="brand-en">CRAB ATELIER</span>
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
-      <a href="#lineup">주문하기</a>
+      <a href="#lineup">구매하기</a>
       <a href="#facility">현장·시설</a>
       <a href="#season-guide">산지·수율</a>
       <a href="#yield">70% 환불보장</a>
       <a href="#visit">오시는 길</a>
     </nav>
     <div class="head-actions">
-      <button class="head-btn-ghost" type="button" id="openLookupBtn">주문조회</button>
-      <button class="head-cta" type="button" id="openCartBtn">
-        장바구니 <span class="cart-badge" id="cartBadge">0</span>
-      </button>
+      <a class="head-cta" href="#lineup">스토어 바로가기</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
         <span></span><span></span>
       </button>
@@ -74,12 +70,11 @@
 </header>
 
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#lineup">주문하기 (홍게·대게·킹크랩)</a>
+  <a href="#lineup">구매하기 (스마트스토어 · 쿠팡)</a>
   <a href="#facility">현장 영상·시설</a>
   <a href="#season-guide">산지별 조업시기·수율</a>
   <a href="#yield">수율 70% 환불보장</a>
   <a href="#visit">구미 매장·오시는 길</a>
-  <button type="button" class="m-menu-btn" id="mobileLookupBtn">주문번호로 배송조회</button>
   <a class="mobile-tel" href="tel:010-4176-3638">010-4176-3638 전화 문의</a>
 </div>
 
@@ -97,7 +92,7 @@
       <h1 class="hero-title">빈 껍데기 걱정 끝,<br><em>살로만</em> 승부합니다.</h1>
       <p class="hero-sub">수입사 대형 활수조에서 바로 선별한 러시아 대게 · 레드 킹크랩 · 동해안 홍게.<br>보장 수율 70%, 미달 시 100% 전액 환불을 약속합니다.</p>
       <div class="hero-ctas">
-        <a class="btn-gold" href="#lineup">실시간 시세·주문하기</a>
+        <a class="btn-gold" href="#lineup">스마트스토어 · 쿠팡 구매하기</a>
         <a class="btn-outline" href="#facility">현장 영상 직접 보기</a>
       </div>
       <div class="hero-stats">
@@ -108,18 +103,16 @@
     </div>
   </section>
 
-  <!-- 3대 품목 실시간 주문 -->
+  <!-- 3대 품목 & 외부 스토어 연결 -->
   <section class="section lineup-sec" id="lineup">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-kicker">TODAY'S SELECTION</span>
-        <h2 class="sec-title">오늘의 라인업 · 바로 주문</h2>
-        <p class="sec-desc">원하시는 품목과 중량, 생물·자숙(찜) 여부를 고르시면 바로 주문번호가 발급됩니다.</p>
+        <span class="sec-kicker">OFFICIAL STOREFRONT</span>
+        <h2 class="sec-title">오늘의 라인업 · 공식 판매처 이동</h2>
+        <p class="sec-desc">원하시는 품목을 고르시면 네이버 스마트스토어 · 쿠팡 공식 상품 페이지로 바로 연결됩니다.</p>
       </div>
 
-      <div class="product-grid" id="productGrid">
-        <!-- JS에서 실시간 시세/옵션으로 렌더링 -->
-      </div>
+      <div class="product-grid" id="productGrid"></div>
     </div>
   </section>
 
@@ -272,11 +265,11 @@
     <div class="wrap visit-grid">
       <div class="visit-info">
         <span class="sec-kicker">GUMI FLAGSHIP &amp; CS</span>
-        <h2 class="sec-title">구미 매장 · 고객센터</h2>
+        <h2 class="sec-title">구미 매장 · 대량·도매 문의</h2>
         <div class="visit-rows">
           <div><span>매장 위치</span><strong>경상북도 구미시 고아읍 들성로 127</strong></div>
           <div><span>영업 시간</span><strong>매일 11:00 ~ 22:00 (연중무휴)</strong></div>
-          <div><span>택배·주문 문의</span><strong><a href="tel:010-4176-3638">010-4176-3638</a> (온라인 전담)</strong></div>
+          <div><span>택배·CS 문의</span><strong><a href="tel:010-4176-3638">010-4176-3638</a> (온라인 전담)</strong></div>
           <div><span>매장 픽업 문의</span><strong><a href="tel:010-2900-5551">010-2900-5551</a></strong></div>
           <div><span>주차 안내</span><strong>원호프루지오 인근 공영주차장 (24시간 무료)</strong></div>
         </div>
@@ -296,134 +289,33 @@
       <span>온라인 판매·CS 위탁 운영: 본질을 더하다 (010-4176-3638)</span>
     </div>
     <div class="foot-links">
-      <button type="button" class="foot-link-btn" id="footLookupBtn">주문조회</button>
-      <button type="button" class="foot-link-btn" id="openAdminBtn">위탁 관리자 콘솔</button>
+      <button type="button" class="foot-link-btn" id="openAdminBtn">스토어 링크 · 시세 설정</button>
     </div>
   </div>
 </footer>
 
-<!-- 장바구니 드로어 -->
-<div class="drawer-backdrop" id="cartBackdrop" hidden></div>
-<aside class="cart-drawer" id="cartDrawer" hidden aria-label="장바구니">
-  <div class="drawer-head">
-    <h3>장바구니</h3>
-    <button type="button" class="icon-close" id="closeCartBtn" aria-label="닫기">✕</button>
-  </div>
-  <div class="drawer-body" id="cartItemsWrap"></div>
-  <div class="drawer-foot">
-    <div class="cart-summary-row"><span>상품 합계</span><strong id="cartSubtotal">0원</strong></div>
-    <div class="cart-summary-row"><span>아이스박스 택배비</span><strong id="cartShipping">0원</strong></div>
-    <div class="cart-summary-row total"><span>총 결제 예정 금액</span><strong id="cartTotal">0원</strong></div>
-    <button type="button" class="btn-gold full" id="goCheckoutBtn">주문서 작성하기</button>
-  </div>
-</aside>
-
-<!-- 주문서 & 결제 모달 -->
-<div class="modal-backdrop" id="checkoutModal" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-    <div class="modal-head">
-      <h3 id="checkoutTitle">주문서 작성 · 결제</h3>
-      <button type="button" class="icon-close" data-close="checkoutModal">✕</button>
-    </div>
-    <form id="checkoutForm" class="modal-body">
-      <div class="order-items-preview" id="checkoutPreview"></div>
-
-      <div class="form-grid">
-        <label class="field">
-          <span>주문자 성함 *</span>
-          <input type="text" name="buyerName" required placeholder="홍길동">
-        </label>
-        <label class="field">
-          <span>연락처 *</span>
-          <input type="tel" name="buyerPhone" required placeholder="010-0000-0000">
-        </label>
-        <label class="field full">
-          <span>받는 분 주소 *</span>
-          <input type="text" name="address" required placeholder="도로명 주소 및 동·호수">
-        </label>
-        <label class="field">
-          <span>희망 수령일 / 요청사항</span>
-          <input type="text" name="memo" placeholder="예: 금요일 도착 희망, 문앞 보관">
-        </label>
-        <label class="field">
-          <span>담당자 (위탁 구분)</span>
-          <select name="sellerRef" id="sellerRefSelect">
-            <option value="윤승일 팀장">윤승일 팀장</option>
-            <option value="본부장님">본부장님</option>
-            <option value="직접 방문">직접 방문 / 일반</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="pay-method-box">
-        <span class="pay-label">결제 수단</span>
-        <div class="pay-options">
-          <label class="pay-opt">
-            <input type="radio" name="payMethod" value="bank" checked>
-            <span>무통장입금 (즉시 주문번호 발급)</span>
-          </label>
-          <label class="pay-opt">
-            <input type="radio" name="payMethod" value="card">
-            <span>카드 · 간편결제 (토스페이먼츠 PG)</span>
-          </label>
-        </div>
-        <div class="bank-guide" id="bankGuideBox">
-          입금 계좌: <strong id="displayBankAccount">관리자 설정에서 계좌를 등록해 주세요</strong>
-        </div>
-      </div>
-
-      <div class="checkout-total-bar">
-        <span>최종 결제 금액</span>
-        <strong id="checkoutTotalAmount">0원</strong>
-      </div>
-
-      <button type="submit" class="btn-gold full">주문 확정 및 주문번호 발급받기</button>
-    </form>
-  </div>
-</div>
-
-<!-- 주문 완료 영수증 모달 -->
-<div class="modal-backdrop" id="receiptModal" hidden>
+<!-- 스토어 준비중 안내 모달 -->
+<div class="modal-backdrop" id="storeNoticeModal" hidden>
   <div class="modal-box">
     <div class="modal-head">
-      <h3>주문이 접수되었습니다</h3>
-      <button type="button" class="icon-close" data-close="receiptModal">✕</button>
+      <h3 id="storeNoticeTitle">공식 판매처 안내</h3>
+      <button type="button" class="icon-close" data-close="storeNoticeModal">✕</button>
     </div>
-    <div class="modal-body" id="receiptBody"></div>
+    <div class="modal-body" id="storeNoticeBody"></div>
   </div>
 </div>
 
-<!-- 고객 주문조회 모달 -->
-<div class="modal-backdrop" id="lookupModal" hidden>
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>주문내역 · 배송조회</h3>
-      <button type="button" class="icon-close" data-close="lookupModal">✕</button>
-    </div>
-    <div class="modal-body">
-      <form id="lookupForm" class="lookup-form">
-        <input type="text" id="lookupOrderNo" placeholder="주문번호 (예: MB-20261210-1001)" required>
-        <input type="tel" id="lookupPhone" placeholder="연락처 (예: 010-1234-5678)" required>
-        <button type="submit" class="btn-gold">조회하기</button>
-      </form>
-      <div id="lookupResult" class="lookup-result"></div>
-    </div>
-  </div>
-</div>
-
-<!-- 위탁 관리자 콘솔 모달 -->
+<!-- 관리자 콘솔 모달 -->
 <div class="modal-backdrop" id="adminModal" hidden>
   <div class="modal-box modal-xl">
     <div class="modal-head">
-      <h3>위탁 판매 · 발주 · 정산 관리자 콘솔</h3>
+      <h3>먹어보시게 스토어 링크 · 시세 · 클릭 관리</h3>
       <button type="button" class="icon-close" data-close="adminModal">✕</button>
     </div>
-    <div class="modal-body" id="adminBody">
-      <!-- PIN 로그인 또는 콘솔 본문 -->
-    </div>
+    <div class="modal-body" id="adminBody"></div>
   </div>
 </div>
 
-<script src="assets/js/app.js?v=20"></script>
+<script src="assets/js/app.js?v=21"></script>
 </body>
 </html>

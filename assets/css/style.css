@@ -197,6 +197,18 @@ button, input, select { font: inherit; }
   border-radius: 11px; padding: 11px 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
 }
 .btn-buy:disabled, .btn-sub:disabled { opacity: 0.45; cursor: not-allowed; }
+.channel-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-naver {
+  background: #03c75a; color: #fff; border: none; border-radius: 11px;
+  padding: 12px 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+}
+.btn-naver:hover { background: #02b350; }
+.btn-coupang {
+  background: #e61c24; color: #fff; border: none; border-radius: 11px;
+  padding: 12px 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+}
+.btn-coupang:hover { background: #cc171e; }
+.btn-naver:disabled, .btn-coupang:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Facility & Videos */
 .facility-sec { background: var(--bg-dark); color: var(--ink-light); }
