@@ -362,11 +362,28 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 9999;
-      background: radial-gradient(circle at 28% 28%, rgba(255,255,255,0.98) 0%, rgba(165,232,255,0.52) 48%, rgba(92,190,235,0.22) 100%);
-      border: 1.5px solid rgba(255,255,255,0.85);
-      box-shadow: 0 4px 14px rgba(80, 185, 235, 0.38), inset 0 2px 5px rgba(255,255,255,0.95);
-      will-change: transform, opacity;
-      animation: bubbleRise var(--dur, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background:
+        radial-gradient(circle at 26% 24%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.28) 12%, transparent 24%),
+        radial-gradient(circle at 74% 78%, rgba(155,235,255,0.34) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(215,248,255,0.03) 56%, rgba(190,242,255,0.28) 88%, rgba(255,255,255,0.58) 100%);
+      box-shadow:
+        inset 1.5px 2px 3px rgba(255,255,255,0.72),
+        inset -2px -2px 5px rgba(0,70,115,0.26),
+        0 1px 4px rgba(0,25,48,0.14);
+      will-change: transform, opacity, border-radius;
+      animation: bubbleRise var(--dur, 1.55s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .sea-bubble::after {
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: 20%;
+      width: 26%;
+      height: 15%;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      transform: rotate(-32deg);
+      filter: blur(0.4px);
     }
     .coast-ripple {
       position: fixed;
@@ -405,28 +422,42 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 1;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.68) 0%, rgba(160,228,255,0.22) 65%, transparent 100%);
-      border: 1px solid rgba(255,255,255,0.42);
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255,255,255,0.85) 0%, transparent 22%),
+        radial-gradient(circle at 75% 78%, rgba(155,235,255,0.24) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, transparent 58%, rgba(210,245,255,0.34) 92%, rgba(255,255,255,0.52) 100%);
+      box-shadow:
+        inset 1px 1.5px 2.5px rgba(255,255,255,0.65),
+        inset -1.5px -2px 4px rgba(0,65,105,0.22);
       animation: ambientFloat var(--adur, 12s) linear infinite;
     }
     @keyframes ambientFloat {
-      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
-      12% { opacity: 0.55; }
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; border-radius: 50%; }
+      12% { opacity: 0.62; }
+      45% { transform: translateY(-980px) translateX(calc(var(--asway, 24px) * 0.5)) scale(0.96, 1.03); border-radius: 48% 52% 51% 49%; }
       88% { opacity: 0.45; }
-      100% { transform: translateY(-2200px) translateX(var(--asway, 24px)) scale(1.1); opacity: 0; }
+      100% { transform: translateY(-2200px) translateX(var(--asway, 24px)) scale(1.06); opacity: 0; border-radius: 50%; }
     }
     @keyframes bubbleRise {
       0% {
-        opacity: 0.96;
-        transform: translate3d(0, 0, 0) scale(0.45);
+        opacity: 0.94;
+        transform: translate3d(0, 0, 0) scale(0.42);
+        border-radius: 50%;
       }
-      38% {
+      30% {
         opacity: 0.92;
-        transform: translate3d(var(--sway, 16px), -64px, 0) scale(1.06);
+        transform: translate3d(var(--sway, 16px), -54px, 0) scale(1.05, 0.94);
+        border-radius: 52% 48% 49% 51% / 47% 53% 47% 53%;
+      }
+      65% {
+        opacity: 0.85;
+        transform: translate3d(calc(var(--sway, 16px) * -0.55), -118px, 0) scale(0.95, 1.04);
+        border-radius: 48% 52% 51% 49% / 53% 47% 52% 48%;
       }
       100% {
         opacity: 0;
-        transform: translate3d(calc(var(--sway, 16px) * -0.8), var(--rise, -175px), 0) scale(0.88);
+        transform: translate3d(calc(var(--sway, 16px) * 0.35), var(--rise, -185px), 0) scale(0.86);
+        border-radius: 50%;
       }
     }
     .hero-seal::after {
