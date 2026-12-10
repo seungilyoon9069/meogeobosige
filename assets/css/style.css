@@ -97,9 +97,9 @@ button, input, select { font: inherit; }
 .site-head .menu-btn span { background: #062236; }
 
 .site-head.scrolled {
-  background: rgba(6, 22, 38, 0.84);
-  border-bottom: 1px solid rgba(155, 224, 245, 0.16);
-  color: #ffffff;
+  background: rgba(6, 22, 38, 0.92) !important;
+  border-bottom: 1px solid rgba(155, 224, 245, 0.16) !important;
+  color: #ffffff !important;
 }
 .site-head.scrolled .brand-ko { color: #ffffff; }
 .site-head.scrolled .brand-en { color: #ff9d5c; }
@@ -108,7 +108,14 @@ button, input, select { font: inherit; }
 .site-head.scrolled .head-cta { background: linear-gradient(135deg, #f37021 0%, #d45512 100%); color: #ffffff; box-shadow: 0 4px 14px rgba(243, 112, 33, 0.34); }
 .site-head.scrolled .menu-btn span { background: #ffffff; }
 
-.hero-editorial.ocean-surface { padding-top: 118px !important; }
+.hero-editorial.ocean-surface {
+  position: relative;
+  z-index: 2;
+  padding-top: 118px !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  overflow: visible !important;
+}
 .head-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .brand { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-ko { font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
@@ -545,14 +552,14 @@ button, input, select { font: inherit; }
 .coast-backdrop {
   position: absolute;
   left: 0; right: 0; top: 0;
-  bottom: -140px;
+  bottom: -240px;
   background-image:
     linear-gradient(108deg, rgba(255, 253, 248, 0.80) 0%, rgba(246, 251, 253, 0.56) 46%, rgba(212, 240, 248, 0.14) 100%),
     url("../img/coast-bg.jpg");
   background-size: cover;
   background-position: center 62%;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0,0,0,0.45) 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0,0,0,0.45) 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 50%, rgba(0,0,0,0.45) 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 50%, rgba(0,0,0,0.45) 76%, transparent 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -591,9 +598,13 @@ button, input, select { font: inherit; }
 }
 
 /* Seamless Underwater Depth Journey (Single Continuous Gradient + Live Ocean Canvas) */
+body {
+  background: linear-gradient(180deg, #dff3fa 0%, #9ad6eb 18%, #165678 44%, #062134 72%, #020b15 100%);
+}
 .underwater-zone {
   position: relative;
-  background-color: #062134;
+  z-index: 1;
+  background-color: transparent;
   overflow: hidden;
 }
 .underwater-bg-sticky {
@@ -607,8 +618,8 @@ button, input, select { font: inherit; }
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 16%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 16%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 100%);
   pointer-events: none;
   z-index: 0;
   transform: translateZ(0);
@@ -619,12 +630,12 @@ button, input, select { font: inherit; }
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(165, 224, 242, 0.25) 0%,
-    rgba(110, 195, 224, 0.34) 18%,
-    rgba(22, 86, 120, 0.56) 38%,
-    rgba(10, 44, 68, 0.74) 60%,
-    rgba(5, 24, 40, 0.86) 84%,
-    rgba(2, 11, 21, 0.94) 100%
+    rgba(175, 226, 244, 0) 0%,
+    rgba(95, 185, 220, 0.22) 12%,
+    rgba(22, 86, 120, 0.56) 36%,
+    rgba(10, 44, 68, 0.78) 60%,
+    rgba(5, 24, 40, 0.90) 84%,
+    rgba(2, 11, 21, 0.97) 100%
   );
   pointer-events: none;
   z-index: 1;
