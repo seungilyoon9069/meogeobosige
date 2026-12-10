@@ -370,10 +370,12 @@ button, input, select { font: inherit; }
 /* Yield Guarantee — Tactile Deep Ivory Embossed Paper Certificate */
 .yield-box.yield-cert {
   position: relative;
-  background-color: #dec392;
+  background-color: #dec494;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ecd6ad' surfaceScale='2.8'%3E%3CfeDistantLight azimuth='45' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='130' height='130' filter='url(%23p)' opacity='0.78'/%3E%3C/svg%3E"),
-    linear-gradient(155deg, #ebd6ad 0%, #dfc28e 54%, #cfa96d 100%);
+    linear-gradient(155deg, rgba(228, 198, 146, 0.36) 0%, rgba(206, 169, 108, 0.44) 100%),
+    url("../img/ivory-paper.jpg");
+  background-size: auto, 280px 280px;
+  background-repeat: no-repeat, repeat;
   border: 1.5px solid #a88242;
   outline: 1px solid rgba(136, 98, 40, 0.58);
   outline-offset: -10px;
