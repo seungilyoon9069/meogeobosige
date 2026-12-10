@@ -396,20 +396,20 @@ button, input, select { font: inherit; }
   width: 76px;
   height: 76px;
   border-radius: 50%;
-  border: 2px solid #f37021;
-  outline: 1px dashed rgba(201, 155, 82, 0.75);
+  border: 2px solid #b8863a;
+  outline: 1px dashed rgba(156, 107, 36, 0.65);
   outline-offset: -5px;
-  background: radial-gradient(circle at 30% 30%, #fff8ee, #f8e5cf);
+  background: radial-gradient(circle at 28% 28%, #fffdf7 0%, #f5e2ba 58%, #e4c280 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   transform: rotate(-6deg);
-  box-shadow: 0 6px 16px rgba(243, 112, 33, 0.16);
+  box-shadow: 0 8px 18px rgba(162, 114, 38, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.9);
 }
-.cert-seal span { font-size: 7.5px; font-weight: 800; letter-spacing: 0.08em; color: #9c5b22; }
-.cert-seal strong { font-size: 20px; font-weight: 900; color: #d84315; line-height: 1.05; }
+.cert-seal span { font-size: 7.5px; font-weight: 800; letter-spacing: 0.08em; color: #7c5218; }
+.cert-seal strong { font-size: 20px; font-weight: 900; color: #9c4a12; line-height: 1.05; }
 .cert-seal em { font-style: normal; font-size: 9px; font-weight: 800; color: #3a2d1c; }
 .cert-grid {
   display: grid;
@@ -1155,14 +1155,40 @@ button, input, select { font: inherit; }
 .dt-promise-grid span { display: block; font-size: 10.5px; color: #9ecbff; font-weight: 700; }
 .dt-promise-grid strong { font-size: 12.5px; color: #fff; }
 .dt-cs { font-size: 12px; color: rgba(255,255,255,0.86); border-top: 1px solid rgba(255,255,255,0.18); padding-top: 10px; }
-.dt-cert-wrap { padding: 20px 18px; background: #0b243b; }
-.dt-cert-card { padding: 22px 20px !important; border-radius: 16px !important; outline-offset: -7px !important; }
-.dt-cert-card .cert-top-bar { padding-bottom: 12px; margin-bottom: 14px; }
-.dt-cert-card .cert-seal { width: 62px; height: 62px; }
-.dt-cert-card .cert-seal strong { font-size: 16px; }
-.dt-cert-title { margin: 0 0 8px !important; font-size: 17px !important; font-weight: 900 !important; color: #161412 !important; }
-.dt-cert-desc { margin: 0 0 14px !important; font-size: 12.8px !important; color: #3d3730 !important; line-height: 1.55; }
+.dt-cert-wrap {
+  padding: 26px 22px 36px;
+  background: transparent;
+}
+.dt-cert-card {
+  position: relative;
+  padding: 26px 24px !important;
+  border-radius: 18px !important;
+  background:
+    repeating-linear-gradient(135deg, rgba(201, 155, 82, 0.03) 0 1px, transparent 1px 8px),
+    linear-gradient(155deg, #fffdf9 0%, #faf3e4 52%, #f2e4c7 100%) !important;
+  border: 1.5px solid #c99b52 !important;
+  outline: 1px solid rgba(184, 134, 58, 0.5) !important;
+  outline-offset: -9px !important;
+  box-shadow:
+    0 28px 56px -14px rgba(15, 23, 42, 0.24),
+    0 12px 24px -8px rgba(138, 102, 42, 0.18),
+    0 3px 0 rgba(196, 150, 74, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+  transform: perspective(1200px) rotateX(0.8deg);
+}
+.dt-cert-card .cert-top-bar { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(184, 134, 58, 0.35); }
+.dt-cert-card .cert-seal { width: 66px; height: 66px; }
+.dt-cert-card .cert-seal strong { font-size: 17px; }
+.dt-cert-title { margin: 0 0 8px !important; font-size: 17.5px !important; font-weight: 900 !important; color: #241b10 !important; letter-spacing: -0.02em; }
+.dt-cert-desc { margin: 0 0 14px !important; font-size: 13px !important; color: #473b2d !important; line-height: 1.58; }
 .dt-cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.dt-cert-grid div { background: rgba(201, 155, 82, 0.12); border: 1px solid rgba(201, 155, 82, 0.35); border-radius: 8px; padding: 9px 8px; text-align: center; }
-.dt-cert-grid span { display: block; font-size: 10px; font-weight: 800; color: #b6621c; }
-.dt-cert-grid strong { font-size: 11.8px; font-weight: 800; color: #161412; }
+.dt-cert-grid div {
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid rgba(184, 134, 58, 0.42);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.dt-cert-grid span { display: block; font-size: 10px; font-weight: 800; color: #9c621c; letter-spacing: 0.06em; }
+.dt-cert-grid strong { font-size: 12px; font-weight: 800; color: #241b10; }
