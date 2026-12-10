@@ -198,7 +198,8 @@
           document.getElementById("storeNoticeBody").innerHTML = `
             <p style="margin:0;">현재 <strong>${prod.name} ${chName}</strong> 상품 링크를 연결 중입니다.</p>
             <p style="margin:0;color:#686056;font-size:14px;">지금 바로 주문이나 오늘 시세 확인이 필요하시면 온라인 전담 번호로 연락 주세요. (관리자 설정에서 스토어 URL을 등록하면 즉시 연결됩니다)</p>
-            <a class="btn-gold full" href="tel:010-4176-3638">010-4176-3638 전화 · 문자 주문</a>
+            <a class="btn-gold full" href="tel:010-3982-0609">010-3982-0609 전화 · 문자 주문</a>
+            <a class="btn-ghost-dark" style="width:100%;" href="tel:010-3738-3087">010-3738-3087 전화 · 문자 주문</a>
           `;
           openModal("storeNoticeModal");
         }
