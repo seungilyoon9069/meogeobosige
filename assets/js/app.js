@@ -97,9 +97,22 @@
     const timerEl = document.getElementById("dispatchTimer");
     const textEl = document.getElementById("dispatchText");
     if (timerEl) timerEl.textContent = `${h}:${m}:${s}`;
-    if (textEl && (day === 0 || day === 6 || now.getHours() >= cutoff)) {
-      textEl.innerHTML = `다음 출고 마감(평일 ${cutoff}시)까지 남은 시간 <strong id="dispatchTimer">${h}:${m}:${s}</strong>`;
+    if (textEl) {
+      const isMobile = window.innerWidth <= 760;
+      const isNextDay = day === 0 || day === 6 || now.getHours() >= cutoff;
+      if (isMobile) {
+        textEl.innerHTML = `${isNextDay ? "다음" : "오늘"} ${cutoff}시 출고 · <strong id="dispatchTimer">${h}:${m}:${s}</strong>`;
+      } else {
+        textEl.innerHTML = isNextDay
+          ? `다음 출고 마감(평일 ${cutoff}시) · <strong id="dispatchTimer">${h}:${m}:${s}</strong>`
+          : `평일 ${cutoff}시 전 오늘 출고 · <strong id="dispatchTimer">${h}:${m}:${s}</strong>`;
+      }
     }
+  }
+  const dispatchClose = document.getElementById("dispatchClose");
+  const dispatchFloat = document.getElementById("dispatchFloat");
+  if (dispatchClose && dispatchFloat) {
+    dispatchClose.addEventListener("click", () => { dispatchFloat.hidden = true; });
   }
   setInterval(updateDispatchTimer, 1000);
   updateDispatchTimer();
