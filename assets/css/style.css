@@ -386,6 +386,81 @@ button, input, select { font: inherit; }
 .btn-mini { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line-light); background: #fff; cursor: pointer; font-size: 12.5px; font-weight: 700; }
 .btn-mini.primary { background: var(--ink-dark); color: var(--gold-soft); border-color: var(--ink-dark); }
 
+/* Ocean Surface Hero & Wave Divider */
+.hero-editorial.ocean-surface {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf8 0%, #f2fafc 54%, #dcf0f6 100%) !important;
+  padding-bottom: 96px !important;
+  border-bottom: none !important;
+}
+.coast-wave {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 76px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.coast-wave svg {
+  width: 100%; height: 100%; display: block;
+}
+
+/* Underwater Depth Gradient Across Sections */
+.lineup-sec {
+  background: linear-gradient(180deg, #d9eef5 0%, #bee2ef 58%, #9fd2e5 100%);
+  position: relative;
+}
+.lineup-sec .sec-kicker { color: #0b5d7a; }
+.lineup-sec .sec-title { color: #072838; }
+.lineup-sec .sec-desc { color: #1f4d62; }
+.lineup-sec .product-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 40px rgba(7, 45, 66, 0.14);
+}
+
+.facility-sec {
+  background: linear-gradient(180deg, #10405c 0%, #0b2d42 100%) !important;
+}
+.facility-sec .sec-kicker { color: #8be0f7; }
+
+.guide-sec {
+  background: linear-gradient(180deg, #0b2d42 0%, #061d2d 100%);
+  color: #eef9fd;
+}
+.guide-sec .sec-kicker { color: #8be0f7; }
+.guide-sec .sec-title { color: #ffffff; }
+.guide-sec .sec-desc { color: rgba(220, 243, 252, 0.78); }
+.guide-sec .guide-table-wrap,
+.guide-sec .guide-rank-card {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink-dark);
+  border: 1px solid rgba(139, 224, 247, 0.28);
+  box-shadow: 0 16px 36px rgba(2, 12, 20, 0.35);
+}
+
+.yield-sec {
+  background: linear-gradient(180deg, #061d2d 0%, #03111c 100%);
+}
+.yield-sec .yield-box {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(139, 224, 247, 0.35);
+  box-shadow: 0 24px 56px rgba(0, 8, 16, 0.45);
+}
+
+.site-foot {
+  background: #020a12 !important;
+  color: rgba(220, 242, 252, 0.75);
+  border-top: 1px solid rgba(139, 224, 247, 0.14);
+}
+.site-foot strong { color: #fff; }
+.foot-link-btn {
+  background: rgba(255,255,255,0.08);
+  color: #bceeff;
+  border: 1px solid rgba(139, 224, 247, 0.3);
+  padding: 9px 14px; border-radius: 999px; cursor: pointer; font-size: 12.5px;
+}
+.foot-link-btn:hover { background: rgba(139, 224, 247, 0.18); }
+
 @media (max-width: 960px) {
   .hero-ed-grid { grid-template-columns: 1fr; gap: 28px; }
   .hero-ed-media { order: -1; }
