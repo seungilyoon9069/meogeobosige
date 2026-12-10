@@ -241,11 +241,11 @@ button, input, select { font: inherit; }
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
 .ch-ico {
-  width: 18px; height: 18px; border-radius: 5px;
+  width: 20px; height: 20px; border-radius: 6px;
   display: inline-flex; align-items: center; justify-content: center;
-  flex-shrink: 0; background: rgba(255,255,255,0.2);
+  flex-shrink: 0; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.12);
 }
-.ch-ico svg { width: 13px; height: 13px; display: block; }
+.ch-ico svg { width: 14px; height: 14px; display: block; }
 .btn-naver { background: #03c75a; }
 .btn-coupang { background: #e61c24; }
 .btn-karrot { background: #ff6f0f; }
