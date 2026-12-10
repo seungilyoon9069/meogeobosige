@@ -80,6 +80,17 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
+  // Pause off-screen facility videos to keep scrolling silky smooth on PC & mobile
+  if ("IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) en.target.play().catch(() => {});
+        else en.target.pause();
+      });
+    }, { rootMargin: "120px 0px" });
+    document.querySelectorAll(".video-wrap video").forEach((v) => vio.observe(v));
+  }
+
   // Dispatch Countdown
   function updateDispatchTimer() {
     const now = new Date();
