@@ -547,4 +547,88 @@
       spawnBubbles(e.clientX, e.clientY);
     }
   }, { passive: true });
+
+  // Hero auto-slideshow (appetizing crab food gallery)
+  const heroBox = document.getElementById("heroSlideshow");
+  if (heroBox) {
+    const slides = Array.from(heroBox.querySelectorAll(".hero-slide"));
+    const dots = Array.from(heroBox.querySelectorAll(".hero-slide-dots button"));
+    const capEl = document.getElementById("heroSlideCap");
+    let curSlide = 0;
+    const goSlide = (idx) => {
+      curSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === curSlide));
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === curSlide));
+      if (capEl && slides[curSlide]) capEl.textContent = slides[curSlide].dataset.cap || "";
+    };
+    let slideTimer = setInterval(() => goSlide(curSlide + 1), 3600);
+    dots.forEach((d) => {
+      d.addEventListener("click", () => {
+        clearInterval(slideTimer);
+        goSlide(Number(d.dataset.idx));
+        slideTimer = setInterval(() => goSlide(curSlide + 1), 3600);
+      });
+    });
+  }
+
+  // Q&A AI Concierge Bot
+  const qnaLog = document.getElementById("qnaLog");
+  const qnaForm = document.getElementById("qnaForm");
+  const qnaInput = document.getElementById("qnaInput");
+  const qnaChips = document.getElementById("qnaChips");
+  const answerQuestion = (raw) => {
+    const q = (raw || "").trim();
+    if (!q) return "";
+    if (/생물|자숙|차이|활게|찜|찌는|조리|데우|데워/.test(q)) {
+      return "<strong>생물(활게)</strong>은 살아있는 신선한 상태 그대로 아이스박스로 보내드리며, 이동 중 기절·수분 감량(10~15%)이 있을 수 있어요.<br>집에서 찌기 번거로우시다면 위생 스팀 라인에서 딱 맞게 쪄서 보내는 <strong>자숙</strong>을 추천합니다! 자숙은 드시기 전 찜기에 3~5분만 살짝 데워 드시면 됩니다. 생물은 찬물에 배딱지가 위로 가도록 넣고 끓기 시작하면 15~20분 찌신 뒤 5분 뜸 들이면 가장 맛있어요.";
+    }
+    if (/마감|출고|언제|도착|배송|택배|주말|오늘|내일/.test(q)) {
+      return "<strong>평일 오후 2시(14:00)</strong> 전 결제 건은 당일 선별 출고되어 보통 <strong>다음 날 도착</strong>합니다. 주말·공휴일 주문은 돌아오는 평일 첫 출고로 나갑니다.";
+    }
+    if (/환불|수율|보장|교환|빈|살이|사진|보상/.test(q)) {
+      return "먹어보시게는 <strong>보장 수율 80%</strong>를 약속드립니다. 수령 후 <strong>24시간 이내</strong>에 다리 단면이 보이는 사진 2장을 문자(<a href=\"tel:010-3982-0609\">010-3982-0609</a> · <a href=\"tel:010-3738-3087\">010-3738-3087</a>)로 보내주시면 즉시 100% 환불 또는 재발송해 드려요.";
+    }
+    if (/추천|홍게|대게|킹크랩|아이|가족|선물|차이|뭐가/.test(q)) {
+      return "가족·가성비 식사로는 달큰한 <strong>동해안 홍게</strong>, 꽉 찬 다리살과 수율 80% 보장을 원하시면 가장 인기 있는 <strong>러시아 대게</strong>, 명절·중요한 선물이나 압도적 크기를 원하시면 <strong>레드 킹크랩</strong>을 추천드립니다!";
+    }
+    if (/가격|얼마|시세|구매|어디|링크|스토어|쿠팡|당근|해적/.test(q)) {
+      return "수산물은 매일 시세가 달라져 <a href=\"#lineup\"><strong>오늘의 라인업</strong></a>에서 <strong>네이버 스마트스토어 · 쿠팡 · 당근마켓 · 인어교주해적단</strong> 공식 판매처로 이동하시면 당일 실시간 시세를 바로 확인하고 주문하실 수 있습니다.";
+    }
+    if (/보관|냉동|냉장|남은|해동/.test(q)) {
+      return "수령 당일 드시는 게 가장 좋고, 남을 경우 랩으로 밀봉해 냉장 1~2일 보관하세요. 장기 보관은 찐 뒤 랩으로 감싸 냉동하시면 2~3주까지 맛있게 드실 수 있습니다.";
+    }
+    if (/대량|단체|식당|문의|전화|상담/.test(q)) {
+      return "대량·단체 주문이나 별도 문의는 공동대표 직통 번호(<a href=\"tel:010-3982-0609\">010-3982-0609</a> / <a href=\"tel:010-3738-3087\">010-3738-3087</a>)로 전화·문자 주시면 빠르게 안내해 드리겠습니다!";
+    }
+    return "좋은 질문 감사해요! 평일 14시 전 주문 시 당일 출고·보장 수율 80% 미달 시 100% 환불을 약속드리고 있습니다. 더 자세한 주문·단체·맞춤 문의는 <a href=\"tel:010-3982-0609\">010-3982-0609</a> 또는 <a href=\"tel:010-3738-3087\">010-3738-3087</a>로 편하게 연락 주세요.";
+  };
+  const askBot = (question) => {
+    const q = (question || "").trim();
+    if (!q || !qnaLog) return;
+    const u = document.createElement("div");
+    u.className = "qna-msg is-user";
+    u.textContent = q;
+    qnaLog.appendChild(u);
+    qnaLog.scrollTop = qnaLog.scrollHeight;
+    setTimeout(() => {
+      const b = document.createElement("div");
+      b.className = "qna-msg is-bot";
+      b.innerHTML = answerQuestion(q);
+      qnaLog.appendChild(b);
+      qnaLog.scrollTop = qnaLog.scrollHeight;
+    }, 260);
+  };
+  if (qnaForm && qnaInput) {
+    qnaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = qnaInput.value;
+      qnaInput.value = "";
+      askBot(val);
+    });
+  }
+  if (qnaChips) {
+    qnaChips.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => askBot(btn.dataset.q || btn.textContent));
+    });
+  }
 })();

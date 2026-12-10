@@ -227,7 +227,7 @@ button, input, select { font: inherit; }
   .hero-stats-light { grid-template-columns: 1fr; gap: 12px; }
 }
 </style>
-<link rel="stylesheet" href="assets/css/style.css?v=57">
+<link rel="stylesheet" href="assets/css/style.css?v=58">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -260,6 +260,7 @@ button, input, select { font: inherit; }
       <a href="#facility">현장·시설</a>
       <a href="#season-guide">산지·수율</a>
       <a href="#yield">80% 환불보장</a>
+      <a href="#qna">Q&amp;A</a>
     </nav>
     <div class="head-actions">
       <a class="head-cta" href="#lineup">판매처 바로가기</a>
@@ -271,10 +272,11 @@ button, input, select { font: inherit; }
 </header>
 
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#lineup">구매하기 (스마트스토어 · 쿠팡)</a>
+  <a href="#lineup">구매하기 (4대 공식 채널)</a>
   <a href="#facility">현장 영상·시설</a>
   <a href="#season-guide">산지별 조업시기·수율</a>
   <a href="#yield">수율 80% 환불보장</a>
+  <a href="#qna">Q&amp;A · AI 상담봇</a>
   <a class="mobile-tel" href="tel:010-3982-0609">010-3982-0609 전화 문의</a>
   <a class="mobile-tel" href="tel:010-3738-3087">010-3738-3087 전화 문의</a>
 </div>
@@ -302,8 +304,30 @@ button, input, select { font: inherit; }
         </div>
       </div>
       <div class="hero-ed-media">
-        <div class="hero-photo-frame">
-          <img src="assets/img/hero.jpg" alt="자연광이 드는 식탁 위에 차린 자숙 대게 한 상">
+        <div class="hero-photo-frame hero-slideshow" id="heroSlideshow">
+          <div class="hero-slide is-active" data-cap="자연광 식탁 · 자숙 대게 한 상">
+            <img src="assets/img/hero.jpg" alt="자연광이 드는 식탁 위에 차린 자숙 대게 한 상">
+          </div>
+          <div class="hero-slide" data-cap="꽉 찬 대게 다리 살 · 수율 80%+">
+            <img src="assets/img/leg-meat.jpg" alt="꽉 찬 대게 다리 살 클로즈업">
+          </div>
+          <div class="hero-slide" data-cap="빈틈없는 다리 단면 실물 수율">
+            <img src="assets/img/yield-leg.jpg" alt="빈틈없는 대게 다리 단면">
+          </div>
+          <div class="hero-slide" data-cap="탱글한 집게발 실물 수율">
+            <img src="assets/img/yield-claw.jpg" alt="통통한 집게발 살">
+          </div>
+          <div class="hero-slide" data-cap="고소하고 진한 게딱지 내장">
+            <img src="assets/img/yield-shell.jpg" alt="진한 대게 내장">
+          </div>
+          <div class="hero-slide-cap" id="heroSlideCap">자연광 식탁 · 자숙 대게 한 상</div>
+          <div class="hero-slide-dots" id="heroSlideDots" aria-label="대표 사진 전환">
+            <button type="button" class="is-active" data-idx="0" aria-label="1번 사진"></button>
+            <button type="button" class="is-dim" data-idx="1" aria-label="2번 사진"></button>
+            <button type="button" class="is-dim" data-idx="2" aria-label="3번 사진"></button>
+            <button type="button" class="is-dim" data-idx="3" aria-label="4번 사진"></button>
+            <button type="button" class="is-dim" data-idx="4" aria-label="5번 사진"></button>
+          </div>
           <div class="hero-seal">
             <span>보장 수율</span>
             <strong>80%</strong>
@@ -471,6 +495,69 @@ button, input, select { font: inherit; }
       </div>
     </div>
   </section>
+
+  <!-- Q&A · AI 자동 상담봇 -->
+  <section class="section qna-sec" id="qna">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Q&amp;A &amp; AI CONCIERGE</span>
+        <h2 class="sec-title">궁금한 점 · AI 실시간 상담</h2>
+        <p class="sec-desc">생물·자숙 선택부터 출고 마감, 수율 환불까지 질문을 입력하시면 바로 안내해 드립니다.</p>
+      </div>
+
+      <div class="qna-grid">
+        <div class="faq-list" id="faqList">
+          <details class="faq-item" open>
+            <summary>생물(활게)과 자숙(찜) 중 어떤 걸 고르는 게 좋나요?</summary>
+            <p>집에서 찌기 번거로우시거나 바로 드실 때는 대형 스팀 라인에서 딱 알맞게 쪄서 보내는 <strong>자숙</strong>을 추천합니다. 생물은 택배 이동 중 기절·수분 감량(10~15%)이 있을 수 있으나 선도는 동일합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>몇 시까지 주문해야 오늘 바로 출발하나요?</summary>
+            <p><strong>평일 오후 2시(14:00)</strong> 전 결제 완료 건은 당일 선별 출고되어 보통 다음 날 도착합니다. 주말·공휴일 주문은 돌아오는 평일에 순차 출고됩니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>수율 80% 미만이면 정말 100% 환불되나요?</summary>
+            <p>네. 수령 후 <strong>24시간 이내</strong>에 다리 단면이 보이게 찍은 사진 2장을 문자(010-3982-0609 · 010-3738-3087)로 보내주시면 확인 후 즉시 환불 또는 재발송해 드립니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>자숙으로 받으면 차갑나요? 어떻게 데워 먹나요?</summary>
+            <p>신선도 유지를 위해 식힌 뒤 아이스박스로 냉장 배송됩니다. 드시기 직전 찜기에 <strong>3~5분만 살짝 데워</strong> 드시면 갓 찐 것처럼 촉촉하고 따뜻하게 드실 수 있어요.</p>
+          </details>
+          <details class="faq-item">
+            <summary>어디서 구매해야 가장 정확한 가격을 볼 수 있나요?</summary>
+            <p>수산물은 매일 시세가 변동되므로 상단 <strong>스마트스토어 · 쿠팡 · 당근마켓 · 인어교주해적단</strong> 공식 판매처에서 당일 실시간 시세를 확인하고 바로 주문하실 수 있습니다.</p>
+          </details>
+        </div>
+
+        <div class="qna-bot" aria-label="먹어보시게 AI 상담봇">
+          <div class="qna-bot-head">
+            <div class="qna-bot-badge">AI</div>
+            <div>
+              <strong>먹어보시게 AI 상담봇</strong>
+              <span>24시간 즉시 답변 · 배송·수율·조리법 안내</span>
+            </div>
+          </div>
+          <div class="qna-log" id="qnaLog">
+            <div class="qna-msg is-bot">
+              안녕하세요! 🦀 <strong>먹어보시게</strong> AI 상담원입니다.<br>
+              생물·자숙 선택, 14시 출고 마감, 수율 80% 환불, 찌는 법 등 궁금한 점을 물어보세요.
+            </div>
+          </div>
+          <div class="qna-chips" id="qnaChips">
+            <button type="button" data-q="생물과 자숙 차이가 뭔가요?">생물 vs 자숙</button>
+            <button type="button" data-q="몇 시까지 주문해야 오늘 출고되나요?">오늘 출고 마감</button>
+            <button type="button" data-q="수율이 부족하면 환불은 어떻게 받나요?">80% 환불 방법</button>
+            <button type="button" data-q="생물 대게 집에서 찌는 법 알려주세요">찌는 법·보관</button>
+            <button type="button" data-q="홍게, 대게, 킹크랩 중 뭐가 좋을까요?">품목 추천</button>
+          </div>
+          <form class="qna-form" id="qnaForm">
+            <input type="text" id="qnaInput" placeholder="궁금한 내용을 입력해 주세요 (예: 아이랑 먹기 좋은 게 추천해줘)" autocomplete="off">
+            <button type="submit">질문하기</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
   </div>
 </main>
 
@@ -515,7 +602,7 @@ button, input, select { font: inherit; }
   <button type="button" class="dispatch-close" id="dispatchClose" aria-label="출고 안내 닫기">&times;</button>
 </div>
 
-<script src="assets/js/ocean-life.js?v=57"></script>
-<script src="assets/js/app.js?v=57"></script>
+<script src="assets/js/ocean-life.js?v=58"></script>
+<script src="assets/js/app.js?v=58"></script>
 </body>
 </html>
