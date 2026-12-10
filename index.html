@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F2EA">
-<title>먹어보시게 — 구미 대게·레드킹크랩·동해안 홍게 전국 배송</title>
-<meta name="description" content="러시아 크랩 선단과 직거래한 대게를 동해·강릉·구미 거점에서 손질해 전국으로 보냅니다. 보장 수율 70%, 미달 시 100% 전액 환불. 생물·자숙 선택, 구미 매장 픽업·인근 배달·전국 택배.">
+<meta name="theme-color" content="#181512">
+<title>먹어보시게 — 대게·레드킹크랩·동해안 홍게 전국 직배송</title>
+<meta name="description" content="수입사 노르코아쿠아월드 직거래 대게·킹크랩·홍게. 대형 활수조와 스팀 자숙 라인을 거쳐 전국으로 보냅니다. 보장 수율 70%, 미달 시 100% 전액 환불.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="먹어보시게 — 살로만 승부하는 대게">
-<meta property="og:description" content="보장 수율 70% · 미달 시 100% 전액 환불. 러시아 선단 직거래, 동해 자사 가공, 전국 직배송.">
+<meta property="og:title" content="먹어보시게 — 살로만 승부하는 대게·킹크랩·홍게">
+<meta property="og:description" content="보장 수율 70% · 미달 시 100% 전액 환불. 대형 활수조 직수입, 스팀 자숙 라인, 전국 직배송.">
 <meta property="og:image" content="https://seungilyoon9069.github.io/meogeobosige/assets/img/og.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F1D1A'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23B89352' font-family='serif'%3E먹%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181512'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23B89352' font-family='serif'%3E먹%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=13">
+<link rel="stylesheet" href="assets/css/style.css?v=20">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Store",
   "name": "먹어보시게",
-  "description": "러시아 크랩 선단 직거래 대게·레드킹크랩·동해안 홍게. 동해·강릉·구미 거점에서 손질해 전국으로 보냅니다. 보장 수율 70%, 미달 시 100% 전액 환불.",
+  "description": "대게·레드킹크랩·동해안 홍게 전국 직배송. 보장 수율 70%, 미달 시 100% 전액 환불.",
   "image": "https://seungilyoon9069.github.io/meogeobosige/assets/img/og.jpg",
   "telephone": "+82-10-4176-3638",
   "address": {
@@ -33,13 +33,20 @@
     "addressLocality": "구미시",
     "addressRegion": "경상북도",
     "addressCountry": "KR"
-  },
-  "priceRange": "시세 변동"
+  }
 }
 </script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<!-- 당일 출고 마감 카운트다운 배너 -->
+<div class="dispatch-bar" id="dispatchBar">
+  <div class="wrap dispatch-inner">
+    <span class="dispatch-dot"></span>
+    <span id="dispatchText">평일 오후 2시 전 주문 시 <strong>오늘 바로 출고</strong> · 남은 시간 <strong id="dispatchTimer">00:00:00</strong></span>
+  </div>
+</div>
 
 <header class="site-head" id="siteHead">
   <div class="head-inner wrap">
@@ -48,537 +55,375 @@
       <span class="brand-en">CRAB ATELIER</span>
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
-      <a href="#lineup">품목</a>
-      <a href="#yield">수율 70%</a>
-      <a href="#story">스토리</a>
-      <a href="#order">주문·문의</a>
+      <a href="#lineup">주문하기</a>
+      <a href="#facility">현장·시설</a>
+      <a href="#season-guide">산지·수율</a>
+      <a href="#yield">70% 환불보장</a>
       <a href="#visit">오시는 길</a>
     </nav>
-    <a class="head-cta" href="#order">주문하기</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
-      <span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <nav aria-label="모바일 메뉴">
-      <a href="#lineup"><em>01</em>품목</a>
-      <a href="#yield"><em>02</em>수율 70%</a>
-      <a href="#guide"><em>03</em>생물 · 자숙</a>
-      <a href="#story"><em>04</em>스토리</a>
-      <a href="#order"><em>05</em>주문·문의</a>
-      <a href="#visit"><em>06</em>오시는 길</a>
-    </nav>
-    <a class="mobile-menu-call" href="tel:01041763638">온라인 주문 문의 010-4176-3638</a>
+    <div class="head-actions">
+      <button class="head-btn-ghost" type="button" id="openLookupBtn">주문조회</button>
+      <button class="head-cta" type="button" id="openCartBtn">
+        장바구니 <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main id="main">
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#lineup">주문하기 (홍게·대게·킹크랩)</a>
+  <a href="#facility">현장 영상·시설</a>
+  <a href="#season-guide">산지별 조업시기·수율</a>
+  <a href="#yield">수율 70% 환불보장</a>
+  <a href="#visit">구미 매장·오시는 길</a>
+  <button type="button" class="m-menu-btn" id="mobileLookupBtn">주문번호로 배송조회</button>
+  <a class="mobile-tel" href="tel:010-4176-3638">010-4176-3638 전화 문의</a>
+</div>
 
-  <!-- ───────── HERO ───────── -->
+<main id="main">
+  <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero-media">
-      <picture>
-        <source media="(max-width: 767px)" srcset="assets/img/hero-m.jpg">
-        <img src="assets/img/hero.jpg" alt="자연광이 드는 식탁 위에 차린 자숙 대게 한 상" width="1700" height="1133" fetchpriority="high">
-      </picture>
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/img/hero.jpg">
+        <source src="assets/video/tank-live.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
     </div>
-    <div class="hero-veil"></div>
-
-    <div class="hero-inner wrap">
-      <p class="eyebrow light">MEOGEOBOSIGE — CRAB ATELIER</p>
-      <h1 class="hero-title">먹어보시게</h1>
-      <p class="hero-sub">러시아 크랩 선단과 직거래한 대게를,<br>동해·강릉·구미 거점에서 손질해 전국으로 보냅니다.</p>
-
-      <div class="hero-guarantee" role="note" aria-label="보장 수율 70퍼센트, 미달 시 100퍼센트 전액 환불">
-        <span class="hg-label">보장 수율</span>
-        <span class="hg-num">70<em>%</em></span>
-        <span class="hg-rule" aria-hidden="true"></span>
-        <span class="hg-text">미달 시&nbsp;<strong>100% 전액 환불</strong></span>
+    <div class="wrap hero-content">
+      <div class="hero-eyebrow">NORKO AQUA WORLD · DIRECT SUPPLY</div>
+      <h1 class="hero-title">빈 껍데기 걱정 끝,<br><em>살로만</em> 승부합니다.</h1>
+      <p class="hero-sub">수입사 대형 활수조에서 바로 선별한 러시아 대게 · 레드 킹크랩 · 동해안 홍게.<br>보장 수율 70%, 미달 시 100% 전액 환불을 약속합니다.</p>
+      <div class="hero-ctas">
+        <a class="btn-gold" href="#lineup">실시간 시세·주문하기</a>
+        <a class="btn-outline" href="#facility">현장 영상 직접 보기</a>
       </div>
-
-      <p class="hero-tag">빈 껍데기 걱정 끝,<br>살로만 승부합니다.</p>
-
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#order">1분 주문 · 문의</a>
-        <a class="btn btn-ghost" href="tel:01041763638">010-4176-3638</a>
+      <div class="hero-stats">
+        <div class="stat-item"><strong>70%+</strong><span>보장 수율 · 미달 시 100% 환불</span></div>
+        <div class="stat-item"><strong>생물 · 자숙</strong><span>당일 스팀 라인 선택 발송</span></div>
+        <div class="stat-item"><strong>전국 익일</strong><span>아이스박스 냉장 직배송</span></div>
       </div>
-    </div>
-
-    <div class="hero-scroll" aria-hidden="true">
-      <span>SCROLL</span>
-      <i></i>
     </div>
   </section>
 
-  <!-- ───────── TICKER ───────── -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>선단 직거래</span><i>·</i>
-      <span>동해 자사 가공 HACCP</span><i>·</i>
-      <span>보장 수율 70%</span><i>·</i>
-      <span>전국 직배송</span><i>·</i>
-      <span>매장 픽업 · 인근 배달 · 전국 택배</span><i>·</i>
-      <span>선단 직거래</span><i>·</i>
-      <span>동해 자사 가공 HACCP</span><i>·</i>
-      <span>보장 수율 70%</span><i>·</i>
-      <span>전국 직배송</span><i>·</i>
-      <span>매장 픽업 · 인근 배달 · 전국 택배</span><i>·</i>
-    </div>
-  </div>
-
-  <!-- ───────── INTRO ───────── -->
-  <section class="intro">
-    <div class="wrap intro-grid">
-      <div class="intro-lead reveal">
-        <p class="eyebrow"><span>먹어보시게의 기준</span></p>
-        <h2 class="statement">값을 낮춘 게 아니라,<br>거쳐야 할 단계를 걷어냈습니다.</h2>
-        <p class="body-text">같은 대게도 유통 단계를 지나는 시간만큼 선도가 갈립니다. 먹어보시게는 러시아 조업 선단과 직접 거래하는 (주)노르코아쿠아월드의 직영·산지 거점(동해·강릉·구미)에서 대게를 받습니다. 선단에서 식탁까지, 한 회사가 책임집니다.</p>
-      </div>
-      <ul class="intro-facts reveal">
-        <li>
-          <span class="fact-no">01</span>
-          <strong>선단 직거래</strong>
-          <span>중간 유통 없이 러시아 조업 선단과 직접</span>
-        </li>
-        <li>
-          <span class="fact-no">02</span>
-          <strong>동해 자사 가공</strong>
-          <span>자체 HACCP 시설에서 자숙 · 손질</span>
-        </li>
-        <li>
-          <span class="fact-no">03</span>
-          <strong>전국 직배송</strong>
-          <span>동해·강릉·구미 거점에서 손질해 발송</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ───────── 01 LINEUP ───────── -->
-  <section class="lineup section" id="lineup">
+  <!-- 3대 품목 실시간 주문 -->
+  <section class="section lineup-sec" id="lineup">
     <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="sec-no"><span>01</span>LINEUP</p>
-        <h2 class="sec-title">오늘 식탁에 맞는<br>게를 고르세요</h2>
-        <p class="sec-desc">대게, 레드킹크랩, 동해안 홍게. 같은 선단, 같은 기준으로 골라 보냅니다. 모든 품목은 생물과 자숙 중에 고르실 수 있습니다.</p>
-      </header>
-
-      <div class="tabs reveal" role="tablist" aria-label="품목 선택">
-        <button class="tab is-active" role="tab" aria-selected="true" aria-controls="item-snow" id="tab-snow" data-tab="snow">
-          <span class="tab-no">01</span>
-          <span class="tab-name">러시아 대게</span>
-          <span class="tab-en">Snow Crab</span>
-        </button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="item-king" id="tab-king" data-tab="king" tabindex="-1">
-          <span class="tab-no">02</span>
-          <span class="tab-name">레드킹크랩</span>
-          <span class="tab-en">Red King Crab</span>
-        </button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="item-red" id="tab-red" data-tab="red" tabindex="-1">
-          <span class="tab-no">03</span>
-          <span class="tab-name">동해안 홍게</span>
-          <span class="tab-en">Red Snow Crab</span>
-        </button>
+      <div class="sec-head">
+        <span class="sec-kicker">TODAY'S SELECTION</span>
+        <h2 class="sec-title">오늘의 라인업 · 바로 주문</h2>
+        <p class="sec-desc">원하시는 품목과 중량, 생물·자숙(찜) 여부를 고르시면 바로 주문번호가 발급됩니다.</p>
       </div>
 
-      <div class="items">
-        <article class="item is-active" id="item-snow" role="tabpanel" aria-labelledby="tab-snow" data-item="러시아 대게">
-          <figure class="item-media">
-            <img src="assets/img/crab-snow.jpg" alt="우드 보드 위에 놓인 러시아 대게 두 마리" width="960" height="1200" loading="lazy">
-            <figcaption>러시아 대게 · 자숙</figcaption>
-          </figure>
-          <div class="item-body">
-            <p class="eyebrow">Russian Snow Crab</p>
-            <h3>러시아 대게</h3>
-            <p class="item-desc">러시아 북방 선단에서 올라온 박달대게입니다. 다리 살이 길고 결이 곱게 빠져, 찜으로도 회처럼도 제값을 합니다.</p>
-            <dl class="item-specs">
-              <div><dt>살</dt><dd>길고 결이 곱게 통째로</dd></div>
-              <div><dt>맛</dt><dd>단맛이 진하고 감칠맛이 깁니다</dd></div>
-              <div><dt>추천</dt><dd>2인 1kg · 3~4인 2kg</dd></div>
-              <div><dt>선택</dt><dd>생물 또는 자숙(찜)</dd></div>
-            </dl>
-            <p class="item-note">가격은 시세에 따라 달라집니다. 문의 시 오늘 기준으로 확정 안내드립니다.</p>
-            <button class="btn btn-outline" type="button" data-order-item="러시아 대게">이 품목으로 문의하기</button>
-          </div>
-        </article>
-
-        <article class="item" id="item-king" role="tabpanel" aria-labelledby="tab-king" data-item="레드킹크랩" hidden>
-          <figure class="item-media">
-            <img src="assets/img/crab-king.jpg" alt="얼음 위에 올린 레드킹크랩" width="960" height="1200" loading="lazy">
-            <figcaption>레드킹크랩 · 생물</figcaption>
-          </figure>
-          <div class="item-body">
-            <p class="eyebrow">Red King Crab</p>
-            <h3>레드킹크랩</h3>
-            <p class="item-desc">몸통이 크고 다리 살이 두꺼운 레드킹크랩입니다. 상을 차릴 때 존재감이 확실해 접대와 선물로 찾는 분이 많습니다.</p>
-            <dl class="item-specs">
-              <div><dt>살</dt><dd>두껍고 묵직하게</dd></div>
-              <div><dt>맛</dt><dd>진한 감칠맛과 풍부한 살</dd></div>
-              <div><dt>추천</dt><dd>2~3인 1~1.5kg</dd></div>
-              <div><dt>선택</dt><dd>생물 또는 자숙(찜)</dd></div>
-            </dl>
-            <p class="item-note">가격은 시세에 따라 달라집니다. 문의 시 오늘 기준으로 확정 안내드립니다.</p>
-            <button class="btn btn-outline" type="button" data-order-item="레드킹크랩">이 품목으로 문의하기</button>
-          </div>
-        </article>
-
-        <article class="item" id="item-red" role="tabpanel" aria-labelledby="tab-red" data-item="동해안 홍게" hidden>
-          <figure class="item-media">
-            <img src="assets/img/crab-red.jpg" alt="김을 올리며 갓 쪄낸 동해안 홍게 한 판" width="960" height="1200" loading="lazy">
-            <figcaption>동해안 홍게 · 자숙</figcaption>
-          </figure>
-          <div class="item-body">
-            <p class="eyebrow">Red Snow Crab</p>
-            <h3>동해안 홍게</h3>
-            <p class="item-desc">동해안에서 올라온 붉은대게입니다. 살이 부드럽고 담백해, 편하게 한 상 차리기 좋습니다. 가격도 대게보다 낮은 편입니다.</p>
-            <dl class="item-specs">
-              <div><dt>살</dt><dd>부드럽고 가는 결</dd></div>
-              <div><dt>맛</dt><dd>담백한 단맛</dd></div>
-              <div><dt>추천</dt><dd>2인 1kg</dd></div>
-              <div><dt>선택</dt><dd>생물 또는 자숙(찜)</dd></div>
-            </dl>
-            <p class="item-note">가격은 시세에 따라 달라집니다. 문의 시 오늘 기준으로 확정 안내드립니다.</p>
-            <button class="btn btn-outline" type="button" data-order-item="동해안 홍게">이 품목으로 문의하기</button>
-          </div>
-        </article>
+      <div class="product-grid" id="productGrid">
+        <!-- JS에서 실시간 시세/옵션으로 렌더링 -->
       </div>
-
-      <p class="lineup-note reveal">모든 품목은 주문 후 손질하고, 포장 전에 무게를 한 번 더 확인합니다. 대게·홍게 세트 구성도 문의로 안내드립니다.</p>
     </div>
   </section>
 
-  <!-- ───────── 02 YIELD ───────── -->
-  <section class="yield section" id="yield">
+  <!-- 현장 영상 & 시설 증명 -->
+  <section class="section facility-sec" id="facility">
     <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="sec-no light"><span>02</span>YIELD 70%</p>
-        <h2 class="sec-title light">수율 70%,<br>숫자가 아니라 단면입니다</h2>
-        <p class="sec-desc light">수율은 다리를 잘랐을 때 안이 살로 차 있는 비율입니다. 같은 1kg이라도 껍질과 수분이 많으면 접시에 오르는 살은 절반도 되지 않습니다. 저희는 그 비율을 70%로 약속하고, 미달이면 전액을 돌려드립니다.</p>
-      </header>
-
-      <div class="yield-media">
-      <figure class="yield-hero reveal">
-        <img class="zoomable" src="assets/img/yield-leg.jpg" alt="잘라 낸 대게 다리 단면에 살이 가득 차 있는 모습" width="1200" height="900" loading="lazy">
-        <figcaption><span>01</span> 다리살 단면 — 껍질 안을 살이 가득 채웁니다</figcaption>
-      </figure>
-
-      <div class="yield-gallery">
-        <figure class="reveal">
-          <img class="zoomable" src="assets/img/yield-claw.jpg" alt="통째로 빠진 대게 집게살" width="800" height="800" loading="lazy">
-          <figcaption><span>02</span> 집게살 — 한 덩어리로 통째 빠집니다</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img class="zoomable" src="assets/img/yield-shell.jpg" alt="내장이 차오른 대게 게딱지" width="800" height="800" loading="lazy">
-          <figcaption><span>03</span> 게딱지 — 내장까지 차오른 개체</figcaption>
-        </figure>
-      </div>
+      <div class="sec-head">
+        <span class="sec-kicker">REAL FACILITY &amp; LIVE PROOF</span>
+        <h2 class="sec-title">숨기지 않는 수입·자숙 현장</h2>
+        <p class="sec-desc">생성 이미지 없이 100% 실제 수조, 스팀 자숙 라인, 저온 창고 현장만 보여드립니다.</p>
       </div>
 
-      <div class="guarantee-box reveal">
-        <div class="gb-head">
-          <p class="eyebrow light">100% Refund Guarantee</p>
-          <p class="gb-title">수율 70% 미달이면,<br>전액 환불합니다</p>
-          <p class="gb-sub">수령 당일 단면 사진 한 장이면 충분합니다. 확인 후 전액 환불해 드립니다.</p>
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-wrap">
+            <video autoplay muted loop playsinline poster="assets/img/live-tank-wide.jpg">
+              <source src="assets/video/tank-live.mp4" type="video/mp4">
+            </video>
+            <span class="vid-badge">LIVE TANK</span>
+          </div>
+          <div class="video-body">
+            <h3>대형 해수 활어 수조</h3>
+            <p>수입 직후 저온 해수 수조에서 컨디션을 회복한 최상급 활게만 출고합니다.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <video autoplay muted loop playsinline poster="assets/img/steam-facility.jpg">
+              <source src="assets/video/steam-line.mp4" type="video/mp4">
+            </video>
+            <span class="vid-badge">STEAM LINE</span>
+          </div>
+          <div class="video-body">
+            <h3>스테인리스 스팀 자숙 라인</h3>
+            <p>집에서 찌기 번거로우실 때, 위생적인 대형 스팀 라인에서 딱 알맞게 쪄서 보냅니다.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <video autoplay muted loop playsinline poster="assets/img/warehouse-king.jpg">
+              <source src="assets/video/kingcrab-line.mp4" type="video/mp4">
+            </video>
+            <span class="vid-badge">DIRECT SORTING</span>
+          </div>
+          <div class="video-body">
+            <h3>킹크랩 · 대게 선별 출고</h3>
+            <p>다리 절지나 물찬 게를 걸러내고 수율 70% 이상 개체만 선별해 포장합니다.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="photo-strip">
+        <figure class="photo-tile"><img src="assets/img/live-tank-wide.jpg" alt="대형 활수조 대게" loading="lazy"><figcaption>대형 활어 수조 전경</figcaption></figure>
+        <figure class="photo-tile"><img src="assets/img/warehouse-king.jpg" alt="킹크랩 입고 선별" loading="lazy"><figcaption>레드 킹크랩 선별 입고</figcaption></figure>
+        <figure class="photo-tile"><img src="assets/img/warehouse-snow.jpg" alt="러시아 대게 선별" loading="lazy"><figcaption>러시아 대게 직수입 선별</figcaption></figure>
+        <figure class="photo-tile"><img src="assets/img/steam-facility.jpg" alt="스테인리스 자숙 설비" loading="lazy"><figcaption>위생 스팀 자숙 라인</figcaption></figure>
+        <figure class="photo-tile"><img src="assets/img/cold-storage.jpg" alt="저온 물류 창고" loading="lazy"><figcaption>저온 물류 보관·출고</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 산지별 조업시기 & 수율 가이드 -->
+  <section class="section guide-sec" id="season-guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">ORIGIN &amp; SEASON GUIDE</span>
+        <h2 class="sec-title">산지별 조업시기 · 수율 기준</h2>
+        <p class="sec-desc">대게는 계절마다 가장 살이 차오르는 러시아 해역이 다릅니다. 먹어보시게는 시기에 맞춰 최적의 산지를 들여옵니다.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>마가단 (Magadan)</th>
+                <th>동사할린 (East Sakhalin)</th>
+                <th>프리모리 (Primorye)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>조업기 (제철)</th>
+                <td><strong class="tag-warm">4월 ~ 11월</strong></td>
+                <td><strong class="tag-warm">4월 ~ 12월</strong></td>
+                <td><strong class="tag-cool">12월 ~ 4월 (겨울)</strong></td>
+              </tr>
+              <tr>
+                <th>금어기</th>
+                <td>12월 ~ 3월</td>
+                <td>1월 ~ 3월</td>
+                <td>5월 ~ 11월</td>
+              </tr>
+              <tr>
+                <th>특징</th>
+                <td>단맛과 내장 풍미 최상 · 수율 최고 등급</td>
+                <td>배·다리에 은은한 노란빛 · 높은 수율 유지</td>
+                <td>겨울철 국내 주력 입고 · 담백하고 쫄깃한 살</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <ol class="gb-steps">
-          <li><span>01</span><strong>수령 당일</strong><em>단면 사진 촬영</em></li>
-          <li><span>02</span><strong>구매 채널</strong><em>문의 접수</em></li>
-          <li><span>03</span><strong>확인 후</strong><em>전액 환불</em></li>
-        </ol>
-        <ul class="gb-notes">
-          <li>수령 당일 촬영한 단면 사진을 기준으로 합니다.</li>
-          <li>다리 · 집게살 수율 70% 미달 시 적용됩니다.</li>
-          <li>임의 손질 · 조리 후, 냉동 보관 후에는 접수가 어렵습니다.</li>
-          <li>배송 중 파손은 사진 확인 후 교환 또는 환불합니다.</li>
-        </ul>
-        <p class="gb-contact">문의 · 환불 접수 <a href="tel:01041763638">010-4176-3638</a></p>
-      </div>
 
-      <p class="footnote light reveal">수율은 개체 · 계절 · 조리 방식에 따라 달라질 수 있습니다.</p>
+        <div class="guide-cards">
+          <div class="guide-rank-card">
+            <span class="rank-label">맛 · 내장 풍미</span>
+            <p class="rank-flow">마가단 <span>&gt;</span> 프리모리 <span>&gt;</span> 동사할린</p>
+          </div>
+          <div class="guide-rank-card">
+            <span class="rank-label">평균 수율</span>
+            <p class="rank-flow">마가단 <span>&gt;</span> 동사할린 <span>&gt;</span> 프리모리</p>
+          </div>
+          <div class="guide-rank-card">
+            <span class="rank-label">먹어보시게 선별 기준</span>
+            <p class="rank-note">배딱지가 단단하고 다리를 눌렀을 때 탄력이 느껴지는 개체만 출고합니다.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ───────── 03 GUIDE ───────── -->
-  <section class="guide section" id="guide">
+  <!-- 수율 70% 환불 보장 -->
+  <section class="section yield-sec" id="yield">
     <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="sec-no"><span>03</span>BIO OR STEAMED</p>
-        <h2 class="sec-title">생물로 받을까,<br>자숙으로 받을까</h2>
-        <p class="sec-desc">같은 대게도 손이 가는 시간이 다릅니다. 오늘의 상황에 맞게 고르세요.</p>
-      </header>
-
-      <div class="guide-cards">
-        <article class="g-card reveal">
-          <p class="g-kicker">생물 · 활게</p>
-          <h3>받은 날, 바로 쪄야 합니다</h3>
-          <ul>
-            <li>살에 수분이 남아 단맛이 진합니다</li>
-            <li>찜통에서 15분</li>
-            <li>손님 오는 날, 요리를 즐길 때</li>
+      <div class="yield-box">
+        <div class="yield-copy">
+          <span class="sec-kicker">100% YIELD GUARANTEE</span>
+          <h2>보장 수율 70%,<br>미달 시 100% 전액 환불</h2>
+          <p>수령 직후 다리 단면이나 살이 빈 것이 보이면 <strong>24시간 이내 사진 2장</strong>만 보내주세요. 변명 없이 즉시 전액 환불 또는 재발송해 드립니다.</p>
+          <ul class="yield-list">
+            <li>수령 당일 ~ 익일 24시간 이내 접수 (010-4176-3638)</li>
+            <li>다리 단면이 70% 미만으로 비어 있을 경우 즉시 환불</li>
+            <li>생물 택배는 이동 중 기절·감량(10~15%)이 있을 수 있으나 선도는 동일합니다</li>
           </ul>
-          <p class="g-tag">#선도 #직접찜</p>
-        </article>
-        <article class="g-card reveal">
-          <p class="g-kicker">자숙 · 찜</p>
-          <h3>데우기만 하면 됩니다</h3>
-          <ul>
-            <li>동해 HACCP 시설에서 자숙</li>
-            <li>찜 5분이면 충분</li>
-            <li>선물 · 평일 저녁 · 요리가 번거로울 때</li>
-          </ul>
-          <p class="g-tag">#간편 #실패없음</p>
-        </article>
-      </div>
-
-      <div class="loss reveal">
-        <div class="loss-copy">
-          <p class="eyebrow light">Water Loss — 약 15~25%</p>
-          <h3>찜하면 무게가 줄어듭니다</h3>
-          <p>수분이 빠지면서 무게도 함께 줄어듭니다. 같은 1kg이라도 생물과 자숙의 '먹는 양'이 다른 이유입니다. 이 감량을 미리 알려드리는 것이 저희 방식입니다.</p>
         </div>
-        <table class="loss-table">
-          <caption class="sr-only">생물 주문 중량에 따른 자숙 후 예상 중량</caption>
-          <thead>
-            <tr><th scope="col">주문 중량</th><th scope="col">생물 기준</th><th scope="col">자숙(찜 후 예상)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>1kg</td><td>1kg</td><td>0.75 – 0.85kg</td></tr>
-            <tr><td>2kg</td><td>2kg</td><td>1.5 – 1.7kg</td></tr>
-            <tr><td>3kg</td><td>3kg</td><td>2.3 – 2.6kg</td></tr>
-          </tbody>
-        </table>
-        <p class="loss-note">표기 중량은 껍질 포함 중량입니다.</p>
-      </div>
-
-      <div class="weights reveal">
-        <div class="weights-head">
-          <h3>인원별 권장 중량</h3>
-          <p>1인 500~700g(생물 기준)이면 넉넉합니다</p>
+        <div class="yield-imgs">
+          <img src="assets/img/yield-leg.jpg" alt="꽉 찬 대게 다리 살" loading="lazy">
+          <img src="assets/img/yield-claw.jpg" alt="집게발 실물 수율" loading="lazy">
+          <img src="assets/img/yield-shell.jpg" alt="게딱지 내장" loading="lazy">
         </div>
-        <ul>
-          <li><span>2인</span><strong>1kg</strong></li>
-          <li><span>3~4인</span><strong>2kg</strong></li>
-          <li><span>5~6인</span><strong>3kg</strong></li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ───────── 04 STORY ───────── -->
-  <section class="story section" id="story">
-    <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="sec-no"><span>04</span>ORIGIN</p>
-        <h2 class="sec-title">선단에서 식탁까지,<br>한 회사가 책임집니다</h2>
-        <p class="sec-desc">먹어보시게는 (주)노르코아쿠아월드의 직영·산지 거점(동해·강릉·구미)에서 대게를 받습니다. 러시아 조업 선단과 직접 거래하고, 자체 HACCP 시설에서 자숙 · 손질한 게를 전국 어디든 보냅니다.</p>
-      </header>
-
-      <ol class="flow reveal">
-        <li><span>01</span><strong>러시아 크랩 선단</strong><em>직거래</em></li>
-        <li><span>02</span><strong>직영·산지 거점</strong><em>동해 · 강릉 · 구미</em></li>
-        <li><span>03</span><strong>주문 후 손질</strong><em>포장 전 무게 확인</em></li>
-        <li><span>04</span><strong>전국 식탁</strong><em>픽업 · 배달 · 택배</em></li>
-      </ol>
-
-      <div class="story-media">
-        <figure class="reveal">
-          <img class="zoomable" src="assets/img/tanks.jpg" alt="먹어보시게 매장의 대형 활수조" width="1200" height="900" loading="lazy">
-          <figcaption>매장 활수조 — 입고된 게는 수조에서 상태를 확인한 뒤 주문을 받습니다</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img class="zoomable" src="assets/img/pack.jpg" alt="아이스박스에 보냉제와 함께 포장한 모습" width="1000" height="750" loading="lazy">
-          <figcaption>아이스박스 · 보냉제 · 완충재로 온도와 흔들림을 잡습니다</figcaption>
-        </figure>
+  <!-- 구미 매장 & 문의 -->
+  <section class="section visit-sec" id="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-info">
+        <span class="sec-kicker">GUMI FLAGSHIP &amp; CS</span>
+        <h2 class="sec-title">구미 매장 · 고객센터</h2>
+        <div class="visit-rows">
+          <div><span>매장 위치</span><strong>경상북도 구미시 고아읍 들성로 127</strong></div>
+          <div><span>영업 시간</span><strong>매일 11:00 ~ 22:00 (연중무휴)</strong></div>
+          <div><span>택배·주문 문의</span><strong><a href="tel:010-4176-3638">010-4176-3638</a> (온라인 전담)</strong></div>
+          <div><span>매장 픽업 문의</span><strong><a href="tel:010-2900-5551">010-2900-5551</a></strong></div>
+          <div><span>주차 안내</span><strong>원호프루지오 인근 공영주차장 (24시간 무료)</strong></div>
+        </div>
       </div>
-
-      <dl class="story-facts reveal">
-        <div><dt>거래 선단</dt><dd>Pacific Prime Crab Pte Ltd · Antey LLC · Voskhod LLC</dd></div>
-        <div><dt>가공 시설</dt><dd>동해 자체 HACCP 시설에서 자숙 · 손질</dd></div>
-        <div><dt>공급 구조</dt><dd>수입 · 보관 · 가공 · 유통 · 물류 논스톱</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ───────── 05 ORDER ───────── -->
-  <section class="order section" id="order">
-    <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="sec-no"><span>05</span>ORDER</p>
-        <h2 class="sec-title">1분이면<br>주문 끝</h2>
-        <p class="sec-desc">품목과 상태, 중량만 고르면 문자로 바로 보내집니다. 확인 후 품목 · 중량 · 가격과 수령 일정을 문자로 안내드립니다.</p>
-        <ul class="order-notes">
-          <li>확인 후 품목 · 중량 · 가격을 문자로 안내드립니다.</li>
-          <li>결제는 안내 후 진행됩니다.</li>
-          <li>매장 픽업 · 인근 배달 · 전국 택배 모두 가능합니다.</li>
-        </ul>
-        <div class="order-tel">
-          <span>전화 주문 · 문의</span>
-          <a href="tel:01041763638">010-4176-3638</a>
-        </div>
-      </header>
-
-      <form class="order-form reveal" id="orderForm" novalidate>
-        <fieldset>
-          <legend><span>01</span>품목</legend>
-          <div class="chips" data-group="product">
-            <button type="button" class="chip is-on" data-value="러시아 대게">러시아 대게</button>
-            <button type="button" class="chip" data-value="레드킹크랩">레드킹크랩</button>
-            <button type="button" class="chip" data-value="동해안 홍게">동해안 홍게</button>
-            <button type="button" class="chip" data-value="대게+홍게 세트">대게+홍게 세트</button>
-            <button type="button" class="chip" data-value="킹크랩+대게 세트">킹크랩+대게 세트</button>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>02</span>상태</legend>
-          <div class="chips" data-group="state">
-            <button type="button" class="chip" data-value="생물(활게)">생물 · 활게</button>
-            <button type="button" class="chip is-on" data-value="자숙(찜)">자숙 · 찜</button>
-            <button type="button" class="chip" data-value="상담 후 결정">상담 후 결정</button>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>03</span>중량</legend>
-          <div class="chips" data-group="weight">
-            <button type="button" class="chip" data-value="1kg">1kg</button>
-            <button type="button" class="chip is-on" data-value="2kg">2kg</button>
-            <button type="button" class="chip" data-value="3kg">3kg</button>
-            <button type="button" class="chip" data-value="중량 상담">중량 상담</button>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>04</span>수령 방식</legend>
-          <div class="chips" data-group="receipt">
-            <button type="button" class="chip" data-value="매장 픽업">매장 픽업</button>
-            <button type="button" class="chip" data-value="인근 배달">인근 배달</button>
-            <button type="button" class="chip is-on" data-value="전국 택배">전국 택배</button>
-          </div>
-        </fieldset>
-
-        <div class="fields">
-          <label class="field">
-            <span>이름</span>
-            <input type="text" name="name" id="fName" autocomplete="name" placeholder="받으실 분 성함">
-          </label>
-          <label class="field">
-            <span>연락처 <em>(선택)</em></span>
-            <input type="tel" name="phone" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
-          </label>
-        </div>
-
-        <label class="field">
-          <span>요청 사항 <em>(선택)</em></span>
-          <input type="text" name="memo" id="fMemo" placeholder="수령 날짜, 손질 요청 등">
-        </label>
-
-        <div class="preview">
-          <p class="preview-head"><span>보낼 내용</span><button type="button" id="copyBtn">복사</button></p>
-          <textarea id="summary" rows="8" readonly aria-label="문자로 보낼 주문 내용"></textarea>
-        </div>
-
-        <div class="form-actions">
-          <a class="btn btn-gold" id="smsBtn" href="sms:01041763638">문자로 주문하기</a>
-          <a class="btn btn-outline" href="tel:01041763638">전화로 문의</a>
-        </div>
-        <p class="form-note">보내신 내용은 온라인 주문 전담(010-4176-3638)으로 접수됩니다. 결제는 안내 후 진행됩니다.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ───────── 06 VISIT ───────── -->
-  <section class="visit section" id="visit">
-    <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="sec-no"><span>06</span>VISIT</p>
-        <h2 class="sec-title">구미 매장에서<br>직접 받으세요</h2>
-        <p class="sec-desc">구미 매장에서 바로 받아 가시거나, 인근 지역은 배달로 받으실 수 있습니다. 다른 지역은 아이스박스와 보냉제를 넣어 전국 어디든 택배로 보내드립니다.</p>
-      </header>
-
-      <div class="visit-grid">
-        <div class="visit-info reveal">
-          <dl>
-            <div><dt>주소</dt><dd>경북 구미시 고아읍 들성로 127</dd></div>
-            <div><dt>매장</dt><dd><a href="tel:01029005551">010-2900-5551</a></dd></div>
-            <div><dt>온라인 주문</dt><dd><a href="tel:01041763638">010-4176-3638</a></dd></div>
-            <div><dt>주차</dt><dd>하늘어린이공원 공영주차장 (원호리 646)<br>107면 · 무료</dd></div>
-            <div><dt>배송</dt><dd>동해·강릉·구미 거점에서 전국 택배<br>아이스박스 · 보냉제 포장</dd></div>
-            <div><dt>안내</dt><dd>영업시간과 휴무는 방문 전 전화로 확인해 주세요.</dd></div>
-          </dl>
-          <div class="visit-actions">
-            <a class="btn btn-gold" href="https://map.naver.com/p/search/%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EA%B3%A0%EC%95%84%EC%9D%8D%20%EB%93%A4%EC%84%B1%EB%A1%9C%20127" target="_blank" rel="noopener">네이버 지도에서 보기</a>
-            <a class="btn btn-outline" href="https://map.kakao.com/?q=%EA%B2%BD%EB%B6%81%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EA%B3%A0%EC%95%84%EC%9D%8D%20%EB%93%A4%EC%84%B1%EB%A1%9C%20127" target="_blank" rel="noopener">카카오맵</a>
-          </div>
-        </div>
-
-        <figure class="visit-photo reveal">
-          <img class="zoomable" src="assets/img/store.jpg" alt="구미 고아읍 먹어보시게 매장 외관" width="900" height="1200" loading="lazy">
-          <figcaption>경북 구미시 고아읍 들성로 127 · 먹어보시게</figcaption>
-        </figure>
-      </div>
-
-      <div class="enjoy reveal">
-        <div class="enjoy-copy">
-          <p class="eyebrow">How to Enjoy</p>
-          <h3>쪄서, 뜯어서,<br>마지막 한 숟갈까지</h3>
-          <ol>
-            <li><span>01</span><div><strong>물은 3분의 1만</strong><p>찜통에 물을 3분의 1만 붓고 끓어오르면 대게를 올립니다. 물에 잠기면 살이 물러집니다.</p></div></li>
-            <li><span>02</span><div><strong>1kg에 15분</strong><p>다리가 붉게 돌고 껍질 사이로 김이 오르면 충분합니다. 2kg은 20~25분으로 늘려 주세요.</p></div></li>
-            <li><span>03</span><div><strong>바로 식히기</strong><p>불을 끄고 바로 꺼내 한 김 식히면 살이 탄력 있게 남습니다. 오래 두면 살이 마릅니다.</p></div></li>
-          </ol>
-          <p class="enjoy-note">찐 대게는 다리를 분리해 냉동 보관하면 2~3개월. 다시 데울 때는 찜통에 5분, 전자레인지는 껍질이 마르고 살이 질겨집니다.</p>
-        </div>
-        <figure class="enjoy-media">
-          <img class="zoomable" src="assets/img/leg-meat.jpg" alt="접시에 담긴 대게 다리살" width="1200" height="800" loading="lazy">
-        </figure>
+      <div class="visit-photo">
+        <img src="assets/img/store.jpg" alt="먹어보시게 구미 매장" loading="lazy">
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <p class="foot-word">먹어보시게</p>
-        <p class="foot-en">MEOGEOBOSIGE — CRAB ATELIER</p>
-        <p class="foot-line">빈 껍데기 걱정 끝, 살로만 승부합니다.</p>
-      </div>
-      <nav class="foot-nav" aria-label="푸터 메뉴">
-        <a href="#lineup">품목</a>
-        <a href="#yield">수율 70%</a>
-        <a href="#story">스토리</a>
-        <a href="#order">주문·문의</a>
-        <a href="#visit">오시는 길</a>
-      </nav>
-      <div class="foot-contact">
-        <p class="eyebrow light">Order &amp; Inquiry</p>
-        <a href="tel:01041763638">010-4176-3638</a>
-        <p>문자 · 전화 주문 접수</p>
-      </div>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <strong>먹어보시게</strong>
+      <span>경북 구미시 고아읍 들성로 127 · 대표 방은미 · 사업자등록번호 740-99-01611</span>
+      <span>온라인 판매·CS 위탁 운영: 본질을 더하다 (010-4176-3638)</span>
     </div>
-    <div class="foot-bottom">
-      <p>상호 먹어보시게 · 대표 방은미 · 사업자등록번호 740-99-01611<br>
-      경북 구미시 고아읍 들성로 127 · 온라인 문의 010-4176-3638</p>
-      <p>원산지 — 대게 · 레드킹크랩 러시아산 / 동해안 홍게 국내산<br>
-      보관 — 생물 냉장 · 자숙 냉장/냉동 · 반품·교환 경북 구미시 고아읍 들성로 127</p>
-      <p class="copyright">© <span id="year">2026</span> 먹어보시게. All rights reserved.</p>
+    <div class="foot-links">
+      <button type="button" class="foot-link-btn" id="footLookupBtn">주문조회</button>
+      <button type="button" class="foot-link-btn" id="openAdminBtn">위탁 관리자 콘솔</button>
     </div>
   </div>
 </footer>
 
-<div class="sticky-cta" id="stickyCta">
-  <a href="tel:01041763638" class="s-call">전화</a>
-  <a href="#order" class="s-order">1분 주문 · 문의</a>
+<!-- 장바구니 드로어 -->
+<div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" hidden aria-label="장바구니">
+  <div class="drawer-head">
+    <h3>장바구니</h3>
+    <button type="button" class="icon-close" id="closeCartBtn" aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer-body" id="cartItemsWrap"></div>
+  <div class="drawer-foot">
+    <div class="cart-summary-row"><span>상품 합계</span><strong id="cartSubtotal">0원</strong></div>
+    <div class="cart-summary-row"><span>아이스박스 택배비</span><strong id="cartShipping">0원</strong></div>
+    <div class="cart-summary-row total"><span>총 결제 예정 금액</span><strong id="cartTotal">0원</strong></div>
+    <button type="button" class="btn-gold full" id="goCheckoutBtn">주문서 작성하기</button>
+  </div>
+</aside>
+
+<!-- 주문서 & 결제 모달 -->
+<div class="modal-backdrop" id="checkoutModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-head">
+      <h3 id="checkoutTitle">주문서 작성 · 결제</h3>
+      <button type="button" class="icon-close" data-close="checkoutModal">✕</button>
+    </div>
+    <form id="checkoutForm" class="modal-body">
+      <div class="order-items-preview" id="checkoutPreview"></div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>주문자 성함 *</span>
+          <input type="text" name="buyerName" required placeholder="홍길동">
+        </label>
+        <label class="field">
+          <span>연락처 *</span>
+          <input type="tel" name="buyerPhone" required placeholder="010-0000-0000">
+        </label>
+        <label class="field full">
+          <span>받는 분 주소 *</span>
+          <input type="text" name="address" required placeholder="도로명 주소 및 동·호수">
+        </label>
+        <label class="field">
+          <span>희망 수령일 / 요청사항</span>
+          <input type="text" name="memo" placeholder="예: 금요일 도착 희망, 문앞 보관">
+        </label>
+        <label class="field">
+          <span>담당자 (위탁 구분)</span>
+          <select name="sellerRef" id="sellerRefSelect">
+            <option value="윤승일 팀장">윤승일 팀장</option>
+            <option value="본부장님">본부장님</option>
+            <option value="직접 방문">직접 방문 / 일반</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="pay-method-box">
+        <span class="pay-label">결제 수단</span>
+        <div class="pay-options">
+          <label class="pay-opt">
+            <input type="radio" name="payMethod" value="bank" checked>
+            <span>무통장입금 (즉시 주문번호 발급)</span>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="payMethod" value="card">
+            <span>카드 · 간편결제 (토스페이먼츠 PG)</span>
+          </label>
+        </div>
+        <div class="bank-guide" id="bankGuideBox">
+          입금 계좌: <strong id="displayBankAccount">관리자 설정에서 계좌를 등록해 주세요</strong>
+        </div>
+      </div>
+
+      <div class="checkout-total-bar">
+        <span>최종 결제 금액</span>
+        <strong id="checkoutTotalAmount">0원</strong>
+      </div>
+
+      <button type="submit" class="btn-gold full">주문 확정 및 주문번호 발급받기</button>
+    </form>
+  </div>
 </div>
 
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="사진 크게 보기">
-  <button class="lb-close" id="lbClose" aria-label="닫기">×</button>
-  <img src="" alt="" id="lbImg">
+<!-- 주문 완료 영수증 모달 -->
+<div class="modal-backdrop" id="receiptModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>주문이 접수되었습니다</h3>
+      <button type="button" class="icon-close" data-close="receiptModal">✕</button>
+    </div>
+    <div class="modal-body" id="receiptBody"></div>
+  </div>
 </div>
 
-<script src="assets/js/main.js?v=13"></script>
+<!-- 고객 주문조회 모달 -->
+<div class="modal-backdrop" id="lookupModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>주문내역 · 배송조회</h3>
+      <button type="button" class="icon-close" data-close="lookupModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="lookupForm" class="lookup-form">
+        <input type="text" id="lookupOrderNo" placeholder="주문번호 (예: MB-20261210-1001)" required>
+        <input type="tel" id="lookupPhone" placeholder="연락처 (예: 010-1234-5678)" required>
+        <button type="submit" class="btn-gold">조회하기</button>
+      </form>
+      <div id="lookupResult" class="lookup-result"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 위탁 관리자 콘솔 모달 -->
+<div class="modal-backdrop" id="adminModal" hidden>
+  <div class="modal-box modal-xl">
+    <div class="modal-head">
+      <h3>위탁 판매 · 발주 · 정산 관리자 콘솔</h3>
+      <button type="button" class="icon-close" data-close="adminModal">✕</button>
+    </div>
+    <div class="modal-body" id="adminBody">
+      <!-- PIN 로그인 또는 콘솔 본문 -->
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js?v=20"></script>
 </body>
 </html>
