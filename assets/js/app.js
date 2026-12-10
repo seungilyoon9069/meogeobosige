@@ -117,6 +117,14 @@
   setInterval(updateDispatchTimer, 1000);
   updateDispatchTimer();
 
+  // Header adaptive glass on scroll
+  const siteHead = document.getElementById("siteHead");
+  if (siteHead) {
+    const syncHead = () => siteHead.classList.toggle("scrolled", window.scrollY > 360);
+    window.addEventListener("scroll", syncHead, { passive: true });
+    syncHead();
+  }
+
   // Mobile Menu
   const menuBtn = document.getElementById("menuBtn");
   const mobileMenu = document.getElementById("mobileMenu");

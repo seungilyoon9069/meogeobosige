@@ -73,16 +73,42 @@ button, input, select { font: inherit; }
   }
 }
 
-/* Header */
+/* Header — Transparent Coastline Glass at Top, Deep-Sea Glass on Scroll */
 .site-head {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 0; left: 0; right: 0;
   z-index: 60;
-  background: rgba(20, 18, 16, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line-dark);
-  color: var(--ink-light);
+  background: rgba(244, 250, 253, 0.44);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(6, 34, 54, 0.08);
+  color: #062236;
+  transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
 }
+.site-head .brand-ko { color: #062236; transition: color 0.25s ease; }
+.site-head .brand-en { color: #0b688c; transition: color 0.25s ease; }
+.site-head .head-nav a { color: rgba(6, 34, 54, 0.86); font-weight: 600; transition: color 0.2s ease; }
+.site-head .head-nav a:hover { color: #062236; }
+.site-head .head-cta {
+  background: linear-gradient(135deg, #093957 0%, #062338 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(6, 35, 56, 0.2);
+}
+.site-head .menu-btn span { background: #062236; }
+
+.site-head.scrolled {
+  background: rgba(6, 22, 38, 0.84);
+  border-bottom: 1px solid rgba(155, 224, 245, 0.16);
+  color: #ffffff;
+}
+.site-head.scrolled .brand-ko { color: #ffffff; }
+.site-head.scrolled .brand-en { color: var(--gold-soft); }
+.site-head.scrolled .head-nav a { color: rgba(255, 255, 255, 0.86); }
+.site-head.scrolled .head-nav a:hover { color: #ffffff; }
+.site-head.scrolled .head-cta { background: var(--gold-soft); color: #181512; box-shadow: none; }
+.site-head.scrolled .menu-btn span { background: #ffffff; }
+
+.hero-editorial.ocean-surface { padding-top: 118px !important; }
 .head-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .brand { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-ko { font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
