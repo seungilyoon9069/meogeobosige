@@ -159,9 +159,10 @@
       const ch = (p.links && p.links[sellerKey]) || { naver: "", coupang: "", karrot: "", tpirates: "" };
       return `
         <article class="product-card">
-          <div class="product-thumb">
+          <div class="product-thumb" data-detail="${p.id}" role="button" tabindex="0" aria-label="${p.name} 상세페이지 보기">
             <img src="${p.img}" alt="${p.name}" loading="lazy">
             <span class="prod-tag">${p.tag}</span>
+            <span class="prod-detail-hint">상세보기 ↗</span>
             ${p.soldOut ? '<div class="soldout-overlay">오늘 물량 품절</div>' : ""}
           </div>
           <div class="product-body">
@@ -175,6 +176,11 @@
               <span class="price-unit">생물 활게 · 당일 자숙 선택</span>
               <strong class="price-val">${p.priceText}</strong>
             </div>
+
+            <button type="button" class="btn-detail-open" data-detail="${p.id}">
+              <span>수율·조리법·환불 상세페이지 보기</span>
+              <span aria-hidden="true">→</span>
+            </button>
 
             <div class="channel-btns">
               <button type="button" class="btn-naver" data-go="naver" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
@@ -199,7 +205,29 @@
       `;
     }).join("");
 
-    grid.querySelectorAll("[data-go]").forEach((btn) => {
+    function openDetail(pid) {
+      const prod = state.products.find((x) => x.id === pid);
+      if (!prod) return;
+      const ch = (prod.links && prod.links[sellerKey]) || { naver: "", coupang: "", karrot: "", tpirates: "" };
+      document.getElementById("detailModalTitle").textContent = `${prod.name} · 상세페이지`;
+      const body = document.getElementById("detailModalBody");
+      body.innerHTML = `<img src="assets/img/detail-${prod.id}.jpg?v=65" alt="${prod.name} 상세페이지" class="detail-full-img">`;
+      body.scrollTop = 0;
+
+      const foot = document.getElementById("detailModalFoot");
+      foot.innerHTML = `
+        <div class="detail-foot-btns">
+          <button type="button" class="btn-naver" data-go="naver" data-pid="${prod.id}" ${prod.soldOut ? "disabled" : ""}>스마트스토어 ${ch.naver ? "→" : ""}</button>
+          <button type="button" class="btn-coupang" data-go="coupang" data-pid="${prod.id}" ${prod.soldOut ? "disabled" : ""}>쿠팡 구매 ${ch.coupang ? "→" : ""}</button>
+          <button type="button" class="btn-karrot" data-go="karrot" data-pid="${prod.id}" ${prod.soldOut ? "disabled" : ""}>당근마켓 ${ch.karrot ? "→" : ""}</button>
+          <button type="button" class="btn-tpirates" data-go="tpirates" data-pid="${prod.id}" ${prod.soldOut ? "disabled" : ""}>인어교주해적단 ${ch.tpirates ? "→" : ""}</button>
+        </div>
+      `;
+      foot.querySelectorAll("[data-go]").forEach(bindChannelBtn);
+      openModal("detailModal");
+    }
+
+    function bindChannelBtn(btn) {
       btn.addEventListener("click", () => {
         const pid = btn.dataset.pid;
         const channel = btn.dataset.go;
@@ -219,6 +247,7 @@
         if (url && /^https?:\/\//i.test(url)) {
           window.open(url, "_blank", "noopener");
         } else {
+          closeModal("detailModal");
           document.getElementById("storeNoticeTitle").textContent = `${prod.name} · ${chName}`;
           document.getElementById("storeNoticeBody").innerHTML = `
             <p style="margin:0;">현재 <strong>${prod.name} ${chName}</strong> 상품 링크를 연결 중입니다.</p>
@@ -229,7 +258,16 @@
           openModal("storeNoticeModal");
         }
       });
+    }
+
+    grid.querySelectorAll("[data-detail]").forEach((el) => {
+      el.addEventListener("click", () => openDetail(el.dataset.detail));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(el.dataset.detail); }
+      });
     });
+
+    grid.querySelectorAll("[data-go]").forEach(bindChannelBtn);
   }
 
   // Admin Console

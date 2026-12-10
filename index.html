@@ -227,7 +227,7 @@ button, input, select { font: inherit; }
   .hero-stats-light { grid-template-columns: 1fr; gap: 12px; }
 }
 </style>
-<link rel="stylesheet" href="assets/css/style.css?v=64">
+<link rel="stylesheet" href="assets/css/style.css?v=65">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -574,6 +574,18 @@ button, input, select { font: inherit; }
   </div>
 </footer>
 
+<!-- 상품 상세페이지 뷰어 모달 -->
+<div class="modal-backdrop" id="detailModal" hidden>
+  <div class="modal-box modal-detail">
+    <div class="modal-head">
+      <h3 id="detailModalTitle">상품 상세정보</h3>
+      <button type="button" class="icon-close" data-close="detailModal">✕</button>
+    </div>
+    <div class="detail-scroll" id="detailModalBody"></div>
+    <div class="detail-foot" id="detailModalFoot"></div>
+  </div>
+</div>
+
 <!-- 스토어 준비중 안내 모달 -->
 <div class="modal-backdrop" id="storeNoticeModal" hidden>
   <div class="modal-box">
@@ -602,7 +614,7 @@ button, input, select { font: inherit; }
   <button type="button" class="dispatch-close" id="dispatchClose" aria-label="출고 안내 닫기">&times;</button>
 </div>
 
-<script src="assets/js/ocean-life.js?v=63"></script>
-<script src="assets/js/app.js?v=63"></script>
+<script src="assets/js/ocean-life.js?v=65"></script>
+<script src="assets/js/app.js?v=65"></script>
 </body>
 </html>
