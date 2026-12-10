@@ -307,7 +307,7 @@ button, input, select { font: inherit; }
 .btn-naver:disabled, .btn-coupang:disabled, .btn-karrot:disabled, .btn-tpirates:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Facility & Videos */
-.facility-sec { background: var(--bg-dark); color: var(--ink-light); }
+.facility-sec { background: transparent; color: var(--ink-light); }
 .facility-sec .sec-kicker { color: var(--gold-soft); }
 .facility-sec .sec-desc { color: rgba(255,255,255,0.72); }
 .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
@@ -649,6 +649,12 @@ button, input, select { font: inherit; }
   box-shadow: 0 20px 46px rgba(4, 34, 52, 0.22);
 }
 
+.underwater-zone .facility-sec,
+.underwater-zone .lineup-sec,
+.underwater-zone .guide-sec,
+.underwater-zone .qna-sec {
+  background: transparent;
+}
 .facility-sec .sec-kicker { color: #8be0f7; }
 .facility-sec .video-card,
 .facility-sec .photo-tile {
