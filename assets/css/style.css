@@ -625,8 +625,13 @@ button, input, select { font: inherit; }
   margin-bottom: -100vh;
   display: block;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   transform: translateZ(0);
+}
+.ocean-backdrop > section,
+.ocean-backdrop > .section {
+  position: relative;
+  z-index: 2;
 }
   pointer-events: none;
   z-index: 1;
@@ -1110,3 +1115,14 @@ button, input, select { font: inherit; }
 .dt-promise-grid span { display: block; font-size: 10.5px; color: #9ecbff; font-weight: 700; }
 .dt-promise-grid strong { font-size: 12.5px; color: #fff; }
 .dt-cs { font-size: 12px; color: rgba(255,255,255,0.86); border-top: 1px solid rgba(255,255,255,0.18); padding-top: 10px; }
+.dt-cert-wrap { padding: 20px 18px; background: #0b243b; }
+.dt-cert-card { padding: 22px 20px !important; border-radius: 16px !important; outline-offset: -7px !important; }
+.dt-cert-card .cert-top-bar { padding-bottom: 12px; margin-bottom: 14px; }
+.dt-cert-card .cert-seal { width: 62px; height: 62px; }
+.dt-cert-card .cert-seal strong { font-size: 16px; }
+.dt-cert-title { margin: 0 0 8px !important; font-size: 17px !important; font-weight: 900 !important; color: #161412 !important; }
+.dt-cert-desc { margin: 0 0 14px !important; font-size: 12.8px !important; color: #3d3730 !important; line-height: 1.55; }
+.dt-cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dt-cert-grid div { background: rgba(201, 155, 82, 0.12); border: 1px solid rgba(201, 155, 82, 0.35); border-radius: 8px; padding: 9px 8px; text-align: center; }
+.dt-cert-grid span { display: block; font-size: 10px; font-weight: 800; color: #b6621c; }
+.dt-cert-grid strong { font-size: 11.8px; font-weight: 800; color: #161412; }

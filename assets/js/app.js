@@ -372,14 +372,31 @@
             </div>
           </div>
 
-          <div class="dt-footer-promise">
-            <h5>수율 80% 미달 시, 100% 전액 환불합니다</h5>
-            <div class="dt-promise-grid">
-              <div><span>01</span><strong>80%+ 엄선 출고</strong></div>
-              <div><span>02</span><strong>수령 당일 접수</strong></div>
-              <div><span>03</span><strong>기준 미달 시 100% 환불</strong></div>
+          <div class="dt-cert-wrap">
+            <div class="yield-box yield-cert dt-cert-card">
+              <div class="cert-top-bar">
+                <div class="cert-id">
+                  <span class="sec-kicker">OFFICIAL QUALITY WARRANTY · NO. 80-100</span>
+                  <span class="cert-sub">먹어보시게 공식 수율 보증서</span>
+                </div>
+                <div class="cert-seal" aria-label="수율 80% 미만 100% 환불 인증 직인">
+                  <span>GUARANTEE</span>
+                  <strong>80%</strong>
+                  <em>100% 환불</em>
+                </div>
+              </div>
+              <h5 class="dt-cert-title">보장 수율 80%, 미달 시 100% 전액 환불</h5>
+              <p class="dt-cert-desc">대형 활수조에서 배딱지와 다리 탄력까지 검수해 <strong>수율 80% 이상</strong> 개체만 엄선합니다. 수율 기준에 미달한 경우 고객센터로 연락 주시면 확인 후 100% 환불 또는 재발송해 드립니다.</p>
+              <div class="dt-cert-grid">
+                <div><span>01</span><strong>80%+ 엄선 출고</strong></div>
+                <div><span>02</span><strong>수령 당일 접수</strong></div>
+                <div><span>03</span><strong>미달 시 100% 환불</strong></div>
+              </div>
+              <div class="cert-sign">
+                <span>보증 주체 · 먹어보시게 × 데이바이데이 (010-3982-0609 · 010-3738-3087)</span>
+                <strong>공식 품질 보증</strong>
+              </div>
             </div>
-            <div class="dt-cs">문의·접수: 010-3982-0609 · 010-3738-3087 | 먹어보시게</div>
           </div>
         </div>
       `;
