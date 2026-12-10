@@ -680,7 +680,7 @@ button, input, select { font: inherit; }
 .guide-sec .sec-title { color: #ffffff; }
 .guide-sec .sec-desc { color: rgba(232, 245, 252, 0.9); }
 
-.yield-sec .yield-box {
+.yield-sec .yield-box:not(.yield-cert) {
   background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(139, 224, 247, 0.38);
   box-shadow: 0 26px 60px rgba(0, 8, 16, 0.5);
