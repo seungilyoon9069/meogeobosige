@@ -6,21 +6,26 @@
 
   let W = 0;
   let H = 0;
-  let scaleY = 1;
 
   function resize() {
-    const rect = container.getBoundingClientRect();
-    W = Math.max(rect.width, 320);
-    H = Math.max(rect.height, 800);
-    const maxCanvasH = 4096;
+    const newW = Math.max(container.clientWidth || window.innerWidth, 320);
+    const newH = Math.max(container.scrollHeight || container.getBoundingClientRect().height, 800);
+    if (Math.abs(newW - W) < 2 && Math.abs(newH - H) < 8) return;
+    W = newW;
+    H = newH;
+    const maxCanvasH = 8192;
     const ch = Math.min(H, maxCanvasH);
-    scaleY = ch / H;
+    const scaleY = ch / H;
     canvas.width = Math.floor(W);
     canvas.height = Math.floor(ch);
     ctx.setTransform(1, 0, 0, scaleY, 0, 0);
   }
   resize();
   window.addEventListener("resize", resize);
+  window.addEventListener("load", resize);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resize).observe(container);
+  }
 
   // 1. Small Fish Schools across shallow & mid depths
   const schools = [
@@ -232,6 +237,7 @@
     if (now - lastFrame < 33) return; // 30fps cap for zero lag
     lastFrame = now;
 
+    if (Math.abs(container.scrollHeight - H) > 16) resize();
     const rect = container.getBoundingClientRect();
     if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
 
