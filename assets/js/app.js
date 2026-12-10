@@ -140,9 +140,22 @@
   }
 
   function openModal(id) { document.getElementById(id).hidden = false; }
-  function closeModal(id) { document.getElementById(id).hidden = true; }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    if (id === "detailModal") {
+      const body = document.getElementById("detailModalBody");
+      if (body) body.scrollTop = 0;
+    }
+  }
   document.querySelectorAll("[data-close]").forEach((b) => {
     b.addEventListener("click", () => closeModal(b.dataset.close));
+  });
+  document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+    bd.addEventListener("click", (e) => {
+      if (e.target === bd) closeModal(bd.id);
+    });
   });
 
   const CH_LABELS = {
@@ -372,6 +385,8 @@
       `;
       foot.querySelectorAll("[data-go]").forEach(bindChannelBtn);
       openModal("detailModal");
+      body.scrollTop = 0;
+      requestAnimationFrame(() => { body.scrollTop = 0; });
     }
 
     function bindChannelBtn(btn) {
