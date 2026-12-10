@@ -369,16 +369,82 @@ button, input, select { font: inherit; }
 .rank-flow span { color: #f37021; margin: 0 5px; }
 .rank-note { margin: 0; font-size: 13.8px; color: rgba(224, 238, 248, 0.88); line-height: 1.55; }
 
-/* Yield Guarantee */
-.yield-box {
-  background: #fff; border: 1px solid var(--line-light); border-radius: 22px; padding: 34px;
-  display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center;
+/* Yield Guarantee — Official Luxury Certificate */
+.yield-box.yield-cert {
+  position: relative;
+  background: linear-gradient(155deg, #fdfaf3 0%, #f7f1e3 100%);
+  border: 1.5px solid #c99b52;
+  outline: 1px solid rgba(201, 155, 82, 0.38);
+  outline-offset: -10px;
+  border-radius: 22px;
+  padding: 36px 38px;
+  box-shadow: 0 28px 64px rgba(2, 12, 24, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: block;
 }
-.yield-copy h2 { font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-weight: 800; font-size: clamp(23px, 2.9vw, 31px); margin: 6px 0 12px; color: #062236; letter-spacing: -0.03em; }
-.yield-list { margin: 14px 0 0; padding-left: 18px; color: var(--ink-muted); font-size: 14px; }
+.cert-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(201, 155, 82, 0.35);
+}
+.cert-id { display: flex; flex-direction: column; gap: 3px; }
+.cert-id .sec-kicker { color: #b6621c; font-weight: 800; letter-spacing: 0.1em; font-size: 11px; }
+.cert-sub { font-size: 13.5px; font-weight: 800; color: #3a2d1c; letter-spacing: -0.01em; }
+.cert-seal {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid #f37021;
+  outline: 1px dashed rgba(201, 155, 82, 0.75);
+  outline-offset: -5px;
+  background: radial-gradient(circle at 30% 30%, #fff8ee, #f8e5cf);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-6deg);
+  box-shadow: 0 6px 16px rgba(243, 112, 33, 0.16);
+}
+.cert-seal span { font-size: 7.5px; font-weight: 800; letter-spacing: 0.08em; color: #9c5b22; }
+.cert-seal strong { font-size: 20px; font-weight: 900; color: #d84315; line-height: 1.05; }
+.cert-seal em { font-style: normal; font-size: 9px; font-weight: 800; color: #3a2d1c; }
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.yield-copy h2 { font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-weight: 900; font-size: clamp(23px, 2.9vw, 31px); margin: 0 0 12px; color: #161412; letter-spacing: -0.03em; line-height: 1.25; }
+.yield-copy p { color: #3d3730; margin: 0; }
+.yield-list { margin: 14px 0 0; padding-left: 18px; color: #524a40; font-size: 14px; }
 .yield-list li { margin-bottom: 6px; }
+.cert-sign {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(201, 155, 82, 0.45);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #6b5d4d;
+}
+.cert-sign strong {
+  color: #b6621c;
+  font-weight: 800;
+  border: 1px solid rgba(243, 112, 33, 0.45);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(243, 112, 33, 0.07);
+}
 .yield-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.yield-imgs img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; }
+.yield-imgs img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; border: 1px solid rgba(201, 155, 82, 0.4); box-shadow: 0 8px 18px rgba(24, 18, 10, 0.12); }
 
 /* Visit */
 .visit-sec { background: #efe9dd; }
@@ -956,7 +1022,7 @@ button, input, select { font: inherit; }
   .hero-ed-media { order: -1; }
   .product-grid, .video-grid { grid-template-columns: 1fr; }
   .photo-strip { grid-template-columns: repeat(2, 1fr); }
-  .guide-grid, .yield-box, .visit-grid, .qna-grid { grid-template-columns: 1fr; }
+  .guide-grid, .cert-grid, .visit-grid, .qna-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
@@ -971,8 +1037,25 @@ button, input, select { font: inherit; }
   .hero-ed-cta { flex-wrap: wrap; }
   .hero-ed-cta a { flex: 1 1 auto; text-align: center; }
   .form-grid { grid-template-columns: 1fr; }
-  .yield-box { padding: 22px 16px; gap: 18px; }
+  .yield-box.yield-cert { padding: 24px 20px; outline-offset: -7px; }
+  .cert-seal { width: 64px; height: 64px; }
+  .cert-seal strong { font-size: 17px; }
   .yield-imgs { gap: 6px; }
+  .site-head.scrolled,
+  .guide-table-wrap,
+  .guide-rank-card,
+  .qna-item,
+  .qna-bot-box,
+  .dispatch-float {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .guide-table-wrap,
+  .guide-rank-card,
+  .qna-item,
+  .qna-bot-box {
+    background: rgba(8, 22, 38, 0.92);
+  }
   .guide-table-wrap { max-width: 100%; overflow-x: auto; }
   .guide-table { font-size: 12px; }
   .guide-table th, .guide-table td { padding: 10px 8px; }

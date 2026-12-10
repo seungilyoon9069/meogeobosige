@@ -243,7 +243,17 @@
   }
 
   let start = performance.now();
+  let lastFrame = 0;
   function frame(now) {
+    if (document.hidden) {
+      requestAnimationFrame(frame);
+      return;
+    }
+    if (isMobile && now - lastFrame < 34) {
+      requestAnimationFrame(frame);
+      return;
+    }
+    lastFrame = now;
     const t = (now - start) / 1000;
     ctx.clearRect(0, 0, W, H);
 
