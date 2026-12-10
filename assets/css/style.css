@@ -232,14 +232,21 @@ button, input, select { font: inherit; }
 .channel-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .btn-naver, .btn-coupang, .btn-karrot, .btn-tpirates {
   color: #fff; border: none; border-radius: 10px;
-  padding: 11px 8px; font-weight: 700; font-size: 13px; cursor: pointer;
-  white-space: nowrap; transition: filter .15s ease;
+  padding: 10px 8px; font-weight: 700; font-size: 12.8px; cursor: pointer;
+  white-space: nowrap; transition: filter .15s ease, transform .15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
+.ch-ico {
+  width: 18px; height: 18px; border-radius: 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; background: rgba(255,255,255,0.2);
+}
+.ch-ico svg { width: 13px; height: 13px; display: block; }
 .btn-naver { background: #03c75a; }
 .btn-coupang { background: #e61c24; }
 .btn-karrot { background: #ff6f0f; }
 .btn-tpirates { background: #1e4b9b; }
-.btn-naver:hover, .btn-coupang:hover, .btn-karrot:hover, .btn-tpirates:hover { filter: brightness(0.92); }
+.btn-naver:hover, .btn-coupang:hover, .btn-karrot:hover, .btn-tpirates:hover { filter: brightness(0.92); transform: translateY(-1px); }
 .btn-naver:disabled, .btn-coupang:disabled, .btn-karrot:disabled, .btn-tpirates:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Facility & Videos */
@@ -386,17 +393,49 @@ button, input, select { font: inherit; }
 .btn-mini { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line-light); background: #fff; cursor: pointer; font-size: 12.5px; font-weight: 700; }
 .btn-mini.primary { background: var(--ink-dark); color: var(--gold-soft); border-color: var(--ink-dark); }
 
-/* Ocean Surface Hero & Seamless Blend (Zero Hard Line) */
+/* Ocean Surface Hero & Seamless Blend (Zero Hard Line + Animated Sunlit Shimmer) */
 .hero-editorial.ocean-surface {
   position: relative;
   background-color: #eef7f9;
   background-image:
-    linear-gradient(108deg, rgba(255, 253, 248, 0.90) 0%, rgba(246, 251, 253, 0.72) 48%, rgba(212, 240, 248, 0.34) 100%),
+    linear-gradient(108deg, rgba(255, 253, 248, 0.86) 0%, rgba(246, 251, 253, 0.66) 48%, rgba(212, 240, 248, 0.28) 100%),
     url("../img/coast-bg.jpg") !important;
   background-size: cover !important;
   background-position: center 62% !important;
   padding-bottom: 118px !important;
   border-bottom: none !important;
+  overflow: hidden;
+}
+.coast-sunlight {
+  position: absolute;
+  inset: -20% -10% 0 -10%;
+  background:
+    radial-gradient(ellipse 46% 36% at 62% 22%, rgba(255, 252, 232, 0.46) 0%, rgba(255, 250, 224, 0.14) 50%, transparent 75%),
+    linear-gradient(118deg, transparent 22%, rgba(255, 255, 255, 0.26) 38%, rgba(255, 250, 225, 0.34) 45%, transparent 62%);
+  pointer-events: none;
+  z-index: 1;
+  animation: sunDrift 9s ease-in-out infinite alternate;
+}
+@keyframes sunDrift {
+  0% { transform: translate3d(-2.5%, -1%, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(2.5%, 1.5%, 0) scale(1.04); opacity: 0.96; }
+}
+.coast-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.sun-glint {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,250,220,0.55) 45%, transparent 75%);
+  box-shadow: 0 0 10px rgba(255,255,255,0.75);
+  animation: glintTwinkle var(--gdur, 3.6s) ease-in-out infinite;
+}
+@keyframes glintTwinkle {
+  0%, 100% { opacity: 0.08; transform: scale(0.65); }
+  50% { opacity: 0.82; transform: scale(1.15); }
 }
 .coast-blend {
   position: absolute;

@@ -157,15 +157,19 @@
 
             <div class="channel-btns">
               <button type="button" class="btn-naver" data-go="naver" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
-                N 스마트스토어 ${ch.naver ? "→" : ""}
+                <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.27 12.85 7.45 2H2v20h5.73V11.15L16.55 22H22V2h-5.73z"/></svg></span>
+                스마트스토어 ${ch.naver ? "→" : ""}
               </button>
               <button type="button" class="btn-coupang" data-go="coupang" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
+                <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3.5 2.5 5 6.5 5 10.5L12 16l-5-3.5C7 8.5 8.5 4.5 12 2z"/><path d="M9 17.5 12 22l3-4.5"/></svg></span>
                 쿠팡 구매 ${ch.coupang ? "→" : ""}
               </button>
               <button type="button" class="btn-karrot" data-go="karrot" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
+                <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35s-6.5-5.65-6.5-10.35a6.5 6.5 0 1 1 13 0c0 4.7-6.5 10.35-6.5 10.35zm0-8a2.35 2.35 0 1 0 0-4.7 2.35 2.35 0 0 0 0 4.7z"/></svg></span>
                 당근마켓 ${ch.karrot ? "→" : ""}
               </button>
               <button type="button" class="btn-tpirates" data-go="tpirates" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
+                <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V20"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8 10h8"/></svg></span>
                 인어교주해적단 ${ch.tpirates ? "→" : ""}
               </button>
             </div>
@@ -427,6 +431,23 @@
     }
   `;
   document.head.appendChild(bubbleStyle);
+
+  // Gentle sunlit ocean glints on the coastline hero (non-glaring twinkle)
+  const coastSparkles = document.getElementById("coastSparkles");
+  if (coastSparkles) {
+    for (let i = 0; i < 18; i++) {
+      const g = document.createElement("span");
+      g.className = "sun-glint";
+      const s = 4 + Math.random() * 6;
+      g.style.width = `${s}px`;
+      g.style.height = `${s}px`;
+      g.style.left = `${8 + Math.random() * 84}%`;
+      g.style.top = `${14 + Math.random() * 72}%`;
+      g.style.setProperty("--gdur", `${2.4 + Math.random() * 2.8}s`);
+      g.style.animationDelay = `${-Math.random() * 4}s`;
+      coastSparkles.appendChild(g);
+    }
+  }
 
   // Keep ambient rising bubbles strictly inside the underwater-zone
   const underwaterZone = document.querySelector(".underwater-zone");
