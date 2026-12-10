@@ -381,14 +381,33 @@
             <div class="dt-steps">
               ${d.steps.map(([num, t, desc]) => `<div class="dt-step"><span>${num}</span><strong>${t}</strong><p>${desc}</p></div>`).join("")}
             </div>
-            <div class="dt-two-col">
+            <div class="dt-three-col">
               <div class="dt-sub-card">
                 <img src="assets/img/yield-leg.jpg" alt="가위 손질">
                 <p>가위로 세로 손질해 쏙 빼 먹기</p>
               </div>
               <div class="dt-sub-card">
-                <img src="assets/img/steam-facility.jpg" alt="스팀 자숙 설비">
-                <p>게딱지 볶음밥·라면까지 완벽 마무리</p>
+                <img src="assets/img/crab-fried-rice.jpg" alt="게딱지 볶음밥">
+                <p>게딱지 볶음밥 — 절대 놓치지 마세요</p>
+              </div>
+              <div class="dt-sub-card">
+                <img src="assets/img/crab-ramen.jpg" alt="얼큰한 게 라면">
+                <p>얼큰한 게 라면까지 완벽 마무리</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-sec">
+            <span class="dt-kicker">04 · DELIVERY &amp; PROMISE</span>
+            <h5>신선하게 받아보시도록 꼼꼼히 담아 보냅니다</h5>
+            <div class="dt-two-col">
+              <div class="dt-sub-card">
+                <img src="assets/img/pack.jpg" alt="아이스박스 냉장 포장">
+                <p>아이스박스 냉장 포장 · 당일 신선 출고</p>
+              </div>
+              <div class="dt-card">
+                <strong>배송 · 고객센터 안내</strong>
+                <p>출고 마감: 평일 오후 2시(14시)<br>포장 방식: 아이스박스 냉장<br>도서·산간: 선도상 발송 제한<br>고객센터: 010-3982-0609 · 010-3738-3087</p>
               </div>
             </div>
           </div>

@@ -1100,7 +1100,7 @@ button, input, select { font: inherit; }
   .qna-form button { padding: 0 14px; font-size: 13px; }
   .dispatch-float { right: 12px; bottom: 12px; max-width: calc(100vw - 24px); padding: 8px 12px; font-size: 12px; }
   .modal-detail { width: 96vw; max-height: 92vh; }
-  .dt-two-col, .dt-steps, .dt-weight-row { grid-template-columns: 1fr; }
+  .dt-two-col, .dt-three-col, .dt-steps, .dt-weight-row { grid-template-columns: 1fr; }
 }
 
 /* Native Crisp Detail Page Styles */
@@ -1127,6 +1127,7 @@ button, input, select { font: inherit; }
 .dt-sec > p { margin: 0 0 14px; color: #475f75; font-size: 13.5px; }
 .dt-main-img { width: 100%; border-radius: 12px; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 10px; }
 .dt-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.dt-three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; margin-bottom: 12px; }
 .dt-sub-card { background: #fff; border: 1px solid #e1ebf4; border-radius: 10px; overflow: hidden; }
 .dt-sub-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
 .dt-sub-card p { margin: 0; padding: 8px 10px; font-size: 12px; font-weight: 700; color: #264057; }
