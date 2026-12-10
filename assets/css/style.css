@@ -607,6 +607,8 @@ button, input, select { font: inherit; }
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 16%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 16%, #000 100%);
   pointer-events: none;
   z-index: 0;
   transform: translateZ(0);

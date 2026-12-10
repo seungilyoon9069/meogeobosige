@@ -152,7 +152,7 @@
   // Header adaptive glass on scroll
   const siteHead = document.getElementById("siteHead");
   if (siteHead) {
-    const syncHead = () => siteHead.classList.toggle("scrolled", window.scrollY > 360);
+    const syncHead = () => siteHead.classList.toggle("scrolled", window.scrollY > 30);
     window.addEventListener("scroll", syncHead, { passive: true });
     syncHead();
   }
