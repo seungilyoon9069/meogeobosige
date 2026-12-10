@@ -386,65 +386,91 @@ button, input, select { font: inherit; }
 .btn-mini { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line-light); background: #fff; cursor: pointer; font-size: 12.5px; font-weight: 700; }
 .btn-mini.primary { background: var(--ink-dark); color: var(--gold-soft); border-color: var(--ink-dark); }
 
-/* Ocean Surface Hero & Wave Divider */
+/* Ocean Surface Hero & Wave Divider (Coastal Scenery Backdrop) */
 .hero-editorial.ocean-surface {
   position: relative;
-  background: linear-gradient(180deg, #fffdf8 0%, #f2fafc 54%, #dcf0f6 100%) !important;
-  padding-bottom: 96px !important;
+  background-color: #eef7f9;
+  background-image:
+    linear-gradient(108deg, rgba(255, 253, 248, 0.90) 0%, rgba(246, 251, 253, 0.74) 48%, rgba(218, 242, 248, 0.36) 100%),
+    url("../img/coast-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center 62% !important;
+  padding-bottom: 104px !important;
   border-bottom: none !important;
 }
 .coast-wave {
   position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 76px;
+  left: 0; right: 0; bottom: -2px;
+  height: 86px;
   pointer-events: none;
   overflow: hidden;
+  z-index: 2;
 }
 .coast-wave svg {
   width: 100%; height: 100%; display: block;
 }
 
-/* Underwater Depth Gradient Across Sections */
+/* Underwater Depth Journey (Real Underwater God Rays Backdrop) */
+.underwater-zone {
+  position: relative;
+  background-color: #062134;
+  background-image: url("../img/underwater-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+@media (max-width: 960px) {
+  .underwater-zone { background-attachment: scroll; }
+}
+
 .lineup-sec {
-  background: linear-gradient(180deg, #d9eef5 0%, #bee2ef 58%, #9fd2e5 100%);
+  background: linear-gradient(180deg, rgba(205, 237, 247, 0.88) 0%, rgba(155, 214, 234, 0.62) 55%, rgba(28, 108, 146, 0.58) 100%);
   position: relative;
 }
-.lineup-sec .sec-kicker { color: #0b5d7a; }
-.lineup-sec .sec-title { color: #072838; }
-.lineup-sec .sec-desc { color: #1f4d62; }
+.lineup-sec .sec-kicker { color: #094b63; }
+.lineup-sec .sec-title { color: #052230; text-shadow: 0 1px 12px rgba(255,255,255,0.45); }
+.lineup-sec .sec-desc { color: #0f3b4f; font-weight: 500; }
 .lineup-sec .product-card {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 18px 40px rgba(7, 45, 66, 0.14);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 46px rgba(4, 34, 52, 0.22);
 }
 
 .facility-sec {
-  background: linear-gradient(180deg, #10405c 0%, #0b2d42 100%) !important;
+  background: linear-gradient(180deg, rgba(16, 68, 96, 0.72) 0%, rgba(8, 38, 58, 0.84) 100%) !important;
 }
 .facility-sec .sec-kicker { color: #8be0f7; }
+.facility-sec .video-card,
+.facility-sec .photo-tile {
+  background: rgba(9, 32, 48, 0.76);
+  backdrop-filter: blur(10px);
+  border-color: rgba(139, 224, 247, 0.22);
+}
 
 .guide-sec {
-  background: linear-gradient(180deg, #0b2d42 0%, #061d2d 100%);
+  background: linear-gradient(180deg, rgba(8, 38, 58, 0.84) 0%, rgba(4, 24, 38, 0.90) 100%);
   color: #eef9fd;
 }
 .guide-sec .sec-kicker { color: #8be0f7; }
 .guide-sec .sec-title { color: #ffffff; }
-.guide-sec .sec-desc { color: rgba(220, 243, 252, 0.78); }
+.guide-sec .sec-desc { color: rgba(220, 243, 252, 0.84); }
 .guide-sec .guide-table-wrap,
 .guide-sec .guide-rank-card {
   background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
   color: var(--ink-dark);
-  border: 1px solid rgba(139, 224, 247, 0.28);
-  box-shadow: 0 16px 36px rgba(2, 12, 20, 0.35);
+  border: 1px solid rgba(139, 224, 247, 0.3);
+  box-shadow: 0 18px 40px rgba(2, 12, 20, 0.38);
 }
 
 .yield-sec {
-  background: linear-gradient(180deg, #061d2d 0%, #03111c 100%);
+  background: linear-gradient(180deg, rgba(4, 24, 38, 0.90) 0%, rgba(2, 12, 22, 0.95) 100%);
 }
 .yield-sec .yield-box {
   background: rgba(255, 255, 255, 0.97);
-  border: 1px solid rgba(139, 224, 247, 0.35);
-  box-shadow: 0 24px 56px rgba(0, 8, 16, 0.45);
+  border: 1px solid rgba(139, 224, 247, 0.38);
+  box-shadow: 0 26px 60px rgba(0, 8, 16, 0.5);
 }
 
 .site-foot {
