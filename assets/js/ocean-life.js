@@ -229,24 +229,30 @@
   }
 
   let t = 0;
-  let lastFrame = 0;
+  let lastNow = 0;
 
   function loop(now) {
     requestAnimationFrame(loop);
-    if (document.hidden) return;
-    if (now - lastFrame < 33) return; // 30fps cap for zero lag
-    lastFrame = now;
+    if (document.hidden) { lastNow = now; return; }
 
     if (Math.abs(container.scrollHeight - H) > 16) resize();
     const rect = container.getBoundingClientRect();
-    if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
+    const winH = window.innerHeight || 800;
+    if (rect.bottom < -100 || rect.top > winH + 100) { lastNow = now; return; }
 
-    t += 0.032;
-    ctx.clearRect(0, 0, W, H);
+    const dt = lastNow ? Math.min((now - lastNow) / 1000, 0.05) : 0.0167;
+    lastNow = now;
+    const step = dt * 60; // 1.0 at 60fps, 0.5 at 120fps
+    t += dt * 1.9;
+
+    // Clear only the visible band (+ margin) for 60fps+ silky performance
+    const viewTop = Math.max(0, -rect.top - 180);
+    const viewBot = Math.min(H, -rect.top + winH + 180);
+    ctx.clearRect(0, viewTop, W, Math.max(1, viewBot - viewTop));
 
     schools.forEach((s, si) => {
-      s.cx += s.vx;
-      s.cy += Math.sin(t * 0.6 + si) * 0.22;
+      s.cx += s.vx * step;
+      s.cy += Math.sin(t * 0.6 + si) * 0.22 * step;
       if (s.dir > 0 && s.cx > W + 180) s.cx = -180;
       if (s.dir < 0 && s.cx < -180) s.cx = W + 180;
     });
@@ -254,23 +260,26 @@
       const s = schools[f.schoolIdx];
       const fx = s.cx + f.ox + Math.sin(t * 1.8 + f.phase) * 14;
       const fy = s.cy + f.oy + Math.cos(t * 1.5 + f.phase) * 8;
+      if (fy < viewTop || fy > viewBot) return;
       const tail = Math.sin(t * 9 * f.speed + f.phase) * (f.size * 0.24);
       drawSmallFish(fx, fy, f.size, s.dir, tail, s.color);
     });
 
     jellies.forEach((j) => {
-      j.y += j.vy;
-      j.x += Math.sin(t * 0.9 + j.phase) * 0.25;
+      j.y += j.vy * step;
+      j.x += Math.sin(t * 0.9 + j.phase) * 0.25 * step;
       if (j.y < j.minY) j.y = j.maxY;
+      if (j.y < viewTop || j.y > viewBot) return;
       drawJellyfish(j.x, j.y, j.size, Math.sin(t * 2.2 + j.phase), t, j.alpha);
     });
 
     bigFish.forEach((bf) => {
-      bf.x += bf.vx;
-      bf.y += bf.vy + Math.sin(t * 0.8 + bf.phase) * 0.14;
+      bf.x += bf.vx * step;
+      bf.y += (bf.vy + Math.sin(t * 0.8 + bf.phase) * 0.14) * step;
       const dir = bf.vx >= 0 ? 1 : -1;
       if (dir > 0 && bf.x > W + 220) bf.x = -220;
       if (dir < 0 && bf.x < -220) bf.x = W + 220;
+      if (bf.y < viewTop || bf.y > viewBot) return;
       if (bf.type === "ray") {
         drawMantaRay(bf.x, bf.y, bf.size, dir, Math.sin(t * 2.2 + bf.phase), bf.alpha);
       } else {
@@ -279,18 +288,20 @@
     });
 
     turtles.forEach((tu) => {
-      tu.x += tu.vx;
-      tu.y += tu.vy + Math.sin(t * 0.7 + tu.phase) * 0.12;
+      tu.x += tu.vx * step;
+      tu.y += (tu.vy + Math.sin(t * 0.7 + tu.phase) * 0.12) * step;
       const dir = tu.vx >= 0 ? 1 : -1;
       if (dir > 0 && tu.x > W + 160) { tu.x = -160; tu.y = 680 + Math.random() * 1400; }
       if (dir < 0 && tu.x < -160) { tu.x = W + 160; tu.y = 880 + Math.random() * 1400; }
+      if (tu.y < viewTop || tu.y > viewBot) return;
       drawTurtle(tu.x, tu.y, tu.size, dir, Math.sin(t * 2.4 + tu.phase), tu.alpha);
     });
 
     crabs.forEach((c) => {
-      c.x += c.vx;
+      c.x += c.vx * step;
       if (c.x > W - 60 || c.x < 60) c.vx *= -1;
       const cy = Math.min(H * c.yRatio, H - 60);
+      if (cy < viewTop || cy > viewBot) return;
       drawCrab(c.x, cy, c.size, t * 8 + c.phase, c.alpha);
     });
   }
