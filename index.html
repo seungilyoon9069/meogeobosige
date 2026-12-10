@@ -236,7 +236,7 @@ button, input, select { font: inherit; }
   .hero-stats-light { grid-template-columns: 1fr; gap: 12px; }
 }
 </style>
-<link rel="stylesheet" href="assets/css/style.css?v=48">
+<link rel="stylesheet" href="assets/css/style.css?v=49">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -297,7 +297,9 @@ button, input, select { font: inherit; }
 
 <main id="main">
   <!-- EDITORIAL HERO (Sunlit Coastline & Wave) -->
+  <div class="underwater-zone">
   <section class="hero-editorial ocean-surface" id="top">
+    <div class="coast-backdrop" aria-hidden="true"></div>
     <div class="coast-sunlight" aria-hidden="true"></div>
     <div class="coast-sparkles" id="coastSparkles" aria-hidden="true"></div>
     <div class="wrap hero-ed-grid" style="position:relative;z-index:3;">
@@ -326,10 +328,8 @@ button, input, select { font: inherit; }
         </div>
       </div>
     </div>
-    <div class="coast-blend" aria-hidden="true"></div>
   </section>
 
-  <div class="underwater-zone">
   <canvas id="oceanLifeCanvas" aria-hidden="true"></canvas>
   <!-- 3대 품목 & 외부 스토어 연결 -->
   <section class="section lineup-sec" id="lineup">
@@ -525,7 +525,7 @@ button, input, select { font: inherit; }
   </div>
 </div>
 
-<script src="assets/js/ocean-life.js?v=48"></script>
-<script src="assets/js/app.js?v=48"></script>
+<script src="assets/js/ocean-life.js?v=49"></script>
+<script src="assets/js/app.js?v=49"></script>
 </body>
 </html>
