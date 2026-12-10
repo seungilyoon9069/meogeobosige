@@ -6,21 +6,28 @@
 
   let W = 0;
   let H = 0;
+  let scaleY = 1;
 
   function resize() {
-    W = Math.max(window.innerWidth || 320, 320);
-    H = Math.max(window.innerHeight || 640, 480);
-    canvas.width = W;
-    canvas.height = H;
+    const rect = container.getBoundingClientRect();
+    W = Math.max(rect.width, 320);
+    H = Math.max(rect.height, 800);
+    const maxCanvasH = 4096;
+    const ch = Math.min(H, maxCanvasH);
+    scaleY = ch / H;
+    canvas.width = Math.floor(W);
+    canvas.height = Math.floor(ch);
+    ctx.setTransform(1, 0, 0, scaleY, 0, 0);
   }
   resize();
   window.addEventListener("resize", resize);
 
-  // 1. Small Fish Schools (3 cohesive schools)
+  // 1. Small Fish Schools across shallow & mid depths
   const schools = [
-    { cx: W * 0.2, cy: H * 0.22, vx: 1.05, vy: 0.12, dir: 1, count: 14, color: "rgba(195, 240, 255, 0.72)" },
-    { cx: W * 0.8, cy: H * 0.54, vx: -0.92, vy: -0.10, dir: -1, count: 12, color: "rgba(155, 224, 248, 0.65)" },
-    { cx: W * 0.45, cy: H * 0.78, vx: 0.85, vy: 0.08, dir: 1, count: 14, color: "rgba(120, 208, 242, 0.58)" }
+    { cx: W * 0.2, cy: 260, vx: 0.95, dir: 1, count: 14, color: "rgba(195, 240, 255, 0.72)" },
+    { cx: W * 0.8, cy: 620, vx: -0.84, dir: -1, count: 12, color: "rgba(155, 224, 248, 0.65)" },
+    { cx: W * 0.45, cy: 1180, vx: 0.78, dir: 1, count: 14, color: "rgba(120, 208, 242, 0.58)" },
+    { cx: W * 0.72, cy: 1960, vx: -0.72, dir: -1, count: 12, color: "rgba(110, 198, 236, 0.48)" }
   ];
   const smallFish = [];
   schools.forEach((s, si) => {
@@ -38,29 +45,32 @@
 
   // 2. Large Majestic Fish & Manta Ray
   const bigFish = [
-    { type: "ray", x: -160, y: H * 0.66, vx: 0.95, vy: -0.18, size: 56, phase: 0, alpha: 0.34 },
-    { type: "fish", x: W + 140, y: H * 0.32, vx: -0.82, vy: 0.08, size: 38, phase: 1.4, alpha: 0.28 },
-    { type: "fish", x: -120, y: H * 0.82, vx: 0.72, vy: -0.06, size: 44, phase: 2.8, alpha: 0.26 }
+    { type: "ray", x: -160, y: 760, vx: 0.88, vy: -0.14, size: 58, phase: 0, alpha: 0.34 },
+    { type: "fish", x: W + 140, y: 420, vx: -0.74, vy: 0.05, size: 38, phase: 1.4, alpha: 0.28 },
+    { type: "fish", x: -120, y: 1480, vx: 0.68, vy: -0.04, size: 46, phase: 2.8, alpha: 0.26 },
+    { type: "fish", x: W + 160, y: 2380, vx: -0.72, vy: 0.03, size: 42, phase: 4.1, alpha: 0.24 }
   ];
 
   // 3. Sea Turtles
   const turtles = [
-    { x: W * 0.16, y: H * 0.44, vx: 0.65, vy: -0.14, size: 32, phase: 0, alpha: 0.46 },
-    { x: W * 0.84, y: H * 0.72, vx: -0.56, vy: -0.10, size: 36, phase: 2.1, alpha: 0.40 }
+    { x: W * 0.15, y: 700, vx: 0.58, vy: -0.10, size: 32, phase: 0, alpha: 0.46 },
+    { x: W * 0.85, y: 1680, vx: -0.50, vy: -0.08, size: 38, phase: 2.1, alpha: 0.40 },
+    { x: W * 0.25, y: 2680, vx: 0.48, vy: -0.07, size: 35, phase: 3.4, alpha: 0.36 }
   ];
 
-  // 4. Translucent Jellyfish (drifting gently upward)
+  // 4. Translucent Glowing Jellyfish across mid & deep depths
   const jellies = [
-    { x: W * 0.14, y: H * 0.78, vy: -0.36, size: 22, phase: 0.4, alpha: 0.48 },
-    { x: W * 0.78, y: H * 0.36, vy: -0.28, size: 18, phase: 2.2, alpha: 0.42 },
-    { x: W * 0.52, y: H * 0.92, vy: -0.32, size: 25, phase: 4.1, alpha: 0.44 }
+    { x: W * 0.14, y: 1080, minY: 640, maxY: 1380, vy: -0.34, size: 22, phase: 0.4, alpha: 0.48 },
+    { x: W * 0.82, y: 1860, minY: 1400, maxY: 2260, vy: -0.30, size: 20, phase: 2.2, alpha: 0.44 },
+    { x: W * 0.48, y: 2640, minY: 2100, maxY: 3000, vy: -0.32, size: 24, phase: 4.1, alpha: 0.46 },
+    { x: W * 0.22, y: 3320, minY: 2800, maxY: 3750, vy: -0.28, size: 21, phase: 1.5, alpha: 0.42 }
   ];
 
-  // 5. Bottom Crabs (scurrying near lower edge)
+  // 5. Bottom Crabs (scurrying near ocean floor)
   const crabs = [
-    { x: W * 0.18, vx: 0.48, size: 16, phase: 0, alpha: 0.55 },
-    { x: W * 0.56, vx: -0.40, size: 14, phase: 1.7, alpha: 0.50 },
-    { x: W * 0.82, vx: 0.42, size: 18, phase: 3.1, alpha: 0.52 }
+    { x: W * 0.18, yRatio: 0.94, vx: 0.42, size: 17, phase: 0, alpha: 0.55 },
+    { x: W * 0.56, yRatio: 0.96, vx: -0.36, size: 15, phase: 1.7, alpha: 0.50 },
+    { x: W * 0.82, yRatio: 0.93, vx: 0.38, size: 19, phase: 3.1, alpha: 0.52 }
   ];
 
   function drawSmallFish(x, y, size, dir, tailSwing, color) {
@@ -157,7 +167,6 @@
     const rx = size * (1 + pulse * 0.14);
     const ry = size * 0.68 * (1 - pulse * 0.12);
 
-    // Glowing translucent bell
     const grad = ctx.createRadialGradient(0, -ry * 0.2, rx * 0.1, 0, 0, rx);
     grad.addColorStop(0, `rgba(210, 245, 255, ${alpha * 0.9})`);
     grad.addColorStop(1, `rgba(110, 208, 248, ${alpha * 0.28})`);
@@ -169,12 +178,10 @@
     ctx.closePath();
     ctx.fill();
 
-    // Rim highlight
     ctx.strokeStyle = `rgba(210, 246, 255, ${alpha * 0.7})`;
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
-    // Trailing tentacles
     ctx.strokeStyle = `rgba(175, 232, 255, ${alpha * 0.65})`;
     ctx.lineWidth = 1.1;
     for (let i = -2; i <= 2; i++) {
@@ -226,20 +233,11 @@
     lastFrame = now;
 
     const rect = container.getBoundingClientRect();
-    const visible = rect.top < H * 0.85 && rect.bottom > 0;
-    if (!visible) {
-      canvas.style.opacity = "0";
-      return;
-    }
-
-    // Smoothly fade in as user enters underwater zone
-    const enterRatio = Math.min(1, Math.max(0, (H * 0.75 - rect.top) / 260));
-    canvas.style.opacity = enterRatio.toFixed(2);
+    if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
 
     t += 0.032;
     ctx.clearRect(0, 0, W, H);
 
-    // Update & draw fish schools
     schools.forEach((s, si) => {
       s.cx += s.vx;
       s.cy += Math.sin(t * 0.6 + si) * 0.22;
@@ -254,25 +252,19 @@
       drawSmallFish(fx, fy, f.size, s.dir, tail, s.color);
     });
 
-    // Update & draw jellyfish
     jellies.forEach((j) => {
       j.y += j.vy;
       j.x += Math.sin(t * 0.9 + j.phase) * 0.25;
-      if (j.y < -80) {
-        j.y = H + 70;
-        j.x = W * (0.12 + Math.random() * 0.76);
-      }
-      const pulse = Math.sin(t * 2.2 + j.phase);
-      drawJellyfish(j.x, j.y, j.size, pulse, t, j.alpha);
+      if (j.y < j.minY) j.y = j.maxY;
+      drawJellyfish(j.x, j.y, j.size, Math.sin(t * 2.2 + j.phase), t, j.alpha);
     });
 
-    // Update & draw big fish & ray
     bigFish.forEach((bf) => {
       bf.x += bf.vx;
       bf.y += bf.vy + Math.sin(t * 0.8 + bf.phase) * 0.14;
       const dir = bf.vx >= 0 ? 1 : -1;
-      if (dir > 0 && bf.x > W + 220) { bf.x = -220; bf.y = H * (0.25 + Math.random() * 0.55); }
-      if (dir < 0 && bf.x < -220) { bf.x = W + 220; bf.y = H * (0.25 + Math.random() * 0.55); }
+      if (dir > 0 && bf.x > W + 220) bf.x = -220;
+      if (dir < 0 && bf.x < -220) bf.x = W + 220;
       if (bf.type === "ray") {
         drawMantaRay(bf.x, bf.y, bf.size, dir, Math.sin(t * 2.2 + bf.phase), bf.alpha);
       } else {
@@ -280,21 +272,19 @@
       }
     });
 
-    // Update & draw sea turtles
     turtles.forEach((tu) => {
       tu.x += tu.vx;
       tu.y += tu.vy + Math.sin(t * 0.7 + tu.phase) * 0.12;
       const dir = tu.vx >= 0 ? 1 : -1;
-      if (dir > 0 && tu.x > W + 160) { tu.x = -160; tu.y = H * 0.65; }
-      if (dir < 0 && tu.x < -160) { tu.x = W + 160; tu.y = H * 0.72; }
+      if (dir > 0 && tu.x > W + 160) { tu.x = -160; tu.y = 680 + Math.random() * 1400; }
+      if (dir < 0 && tu.x < -160) { tu.x = W + 160; tu.y = 880 + Math.random() * 1400; }
       drawTurtle(tu.x, tu.y, tu.size, dir, Math.sin(t * 2.4 + tu.phase), tu.alpha);
     });
 
-    // Update & draw bottom crabs
     crabs.forEach((c) => {
       c.x += c.vx;
       if (c.x > W - 60 || c.x < 60) c.vx *= -1;
-      const cy = H - 36;
+      const cy = Math.min(H * c.yRatio, H - 60);
       drawCrab(c.x, cy, c.size, t * 8 + c.phase, c.alpha);
     });
   }
