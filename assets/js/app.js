@@ -14,7 +14,7 @@
         tag: "가성비 · 단맛 최고",
         desc: "달큰한 육즙과 진한 게딱지 내장이 일품인 동해안 프리미엄 홍게. 2~5kg 구성 · 생물/자숙 선택.",
         img: "assets/img/crab-red.jpg",
-        priceText: "시세 29,000원~ / kg",
+        priceText: "실시간 시세 · 스토어 확인",
         soldOut: false,
         links: {
           yoon: { naver: "", coupang: "" },
@@ -28,7 +28,7 @@
         tag: "베스트 · 수율 70%+ 보장",
         desc: "대형 해수 수조에서 선별한 꽉 찬 다리 살. 70% 미만 시 100% 전액 환불. 생물/자숙 선택.",
         img: "assets/img/crab-snow.jpg",
-        priceText: "시세 59,000원~ / kg",
+        priceText: "실시간 시세 · 스토어 확인",
         soldOut: false,
         links: {
           yoon: { naver: "", coupang: "" },
@@ -42,7 +42,7 @@
         tag: "프리미엄 · 선물용",
         desc: "압도적인 크기와 탱글한 식감. 중요한 날 식탁과 선물용으로 가장 많이 찾습니다. 2~4kg 구성.",
         img: "assets/img/crab-king.jpg",
-        priceText: "시세 89,000원~ / kg",
+        priceText: "실시간 시세 · 스토어 확인",
         soldOut: false,
         links: {
           yoon: { naver: "", coupang: "" },
