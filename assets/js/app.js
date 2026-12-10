@@ -327,4 +327,85 @@
   }
 
   renderProducts();
+
+  // Underwater Micro-Bubble Effect on Click/Tap
+  const bubbleStyle = document.createElement("style");
+  bubbleStyle.textContent = `
+    .sea-bubble {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95) 0%, rgba(190,232,248,0.45) 45%, rgba(199,160,90,0.18) 100%);
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: 0 2px 8px rgba(130, 195, 225, 0.25), inset 0 1px 2px rgba(255,255,255,0.9);
+      will-change: transform, opacity;
+      animation: bubbleRise var(--dur, 1.1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes bubbleRise {
+      0% {
+        opacity: 0.92;
+        transform: translate3d(0, 0, 0) scale(0.45);
+      }
+      40% {
+        opacity: 0.85;
+        transform: translate3d(var(--sway, 8px), -36px, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 8px) * -0.7), var(--rise, -95px), 0) scale(0.75);
+      }
+    }
+    .hero-seal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.22) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: sealSheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sealSheen {
+      0%, 72% { transform: translateX(-120%); }
+      90%, 100% { transform: translateX(120%); }
+    }
+    .product-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 42px rgba(20, 18, 16, 0.1);
+    }
+  `;
+  document.head.appendChild(bubbleStyle);
+
+  function spawnBubbles(x, y) {
+    const count = 6;
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement("span");
+      b.className = "sea-bubble";
+      const size = 5 + Math.random() * 9;
+      const offsetX = (Math.random() - 0.5) * 26;
+      const offsetY = (Math.random() - 0.5) * 14;
+      const sway = (Math.random() - 0.5) * 24;
+      const rise = -(65 + Math.random() * 55);
+      const dur = 0.85 + Math.random() * 0.55;
+      b.style.width = `${size}px`;
+      b.style.height = `${size}px`;
+      b.style.left = `${x + offsetX - size / 2}px`;
+      b.style.top = `${y + offsetY - size / 2}px`;
+      b.style.setProperty("--sway", `${sway}px`);
+      b.style.setProperty("--rise", `${rise}px`);
+      b.style.setProperty("--dur", `${dur}s`);
+      b.style.animationDelay = `${i * 0.045}s`;
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), (dur + 0.35) * 1000);
+    }
+  }
+
+  document.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    spawnBubbles(e.clientX, e.clientY);
+  }, { passive: true });
 })();
