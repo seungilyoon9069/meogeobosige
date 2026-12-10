@@ -12,6 +12,10 @@
     W = Math.max(window.innerWidth || 320, 320);
     VH = Math.max(window.innerHeight || 640, 480);
     H = Math.max(container.scrollHeight || container.getBoundingClientRect().height, 800);
+    canvas.style.position = "fixed";
+    canvas.style.inset = "0";
+    canvas.style.width = "100%";
+    canvas.style.height = VH + "px";
     canvas.width = W;
     canvas.height = VH;
   }

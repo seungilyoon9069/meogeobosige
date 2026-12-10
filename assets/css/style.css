@@ -636,10 +636,6 @@ button, input, select { font: inherit; }
   z-index: 2;
   background: transparent !important;
 }
-  position: relative;
-  z-index: 2;
-  background: transparent !important;
-}
 @media (max-width: 960px) {
   .underwater-zone { background-attachment: scroll; }
 }
