@@ -6,12 +6,19 @@
 
   let W = 0;
   let H = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = 1;
+  let inView = true;
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+    }, { rootMargin: "200px 0px" });
+    io.observe(container);
+  }
 
   function resize() {
     const rect = container.getBoundingClientRect();
     W = Math.max(rect.width, 320);
-    H = Math.max(rect.height, 800);
+    H = Math.min(Math.max(window.innerHeight || 720, 480), 1080);
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -21,9 +28,9 @@
 
   // 1. Small Fish Schools (3 cohesive schools)
   const schools = [
-    { cx: W * 0.2, cy: 260, vx: 0.72, vy: 0.08, dir: 1, count: 14, color: "rgba(195, 240, 255, 0.72)" },
-    { cx: W * 0.8, cy: 520, vx: -0.64, vy: -0.06, dir: -1, count: 12, color: "rgba(155, 224, 248, 0.65)" },
-    { cx: W * 0.45, cy: 980, vx: 0.58, vy: 0.05, dir: 1, count: 14, color: "rgba(120, 208, 242, 0.58)" }
+    { cx: W * 0.2, cy: H * 0.22, vx: 0.72, vy: 0.08, dir: 1, count: 10, color: "rgba(195, 240, 255, 0.72)" },
+    { cx: W * 0.8, cy: H * 0.48, vx: -0.64, vy: -0.06, dir: -1, count: 9, color: "rgba(155, 224, 248, 0.65)" },
+    { cx: W * 0.45, cy: H * 0.76, vx: 0.58, vy: 0.05, dir: 1, count: 10, color: "rgba(120, 208, 242, 0.58)" }
   ];
   const smallFish = [];
   schools.forEach((s, si) => {
@@ -245,11 +252,11 @@
   let start = performance.now();
   let lastFrame = 0;
   function frame(now) {
-    if (document.hidden) {
+    if (document.hidden || !inView) {
       requestAnimationFrame(frame);
       return;
     }
-    if (isMobile && now - lastFrame < 34) {
+    if (now - lastFrame < 32) {
       requestAnimationFrame(frame);
       return;
     }
