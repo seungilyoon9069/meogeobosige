@@ -205,13 +205,160 @@
       `;
     }).join("");
 
+    const DETAIL_DATA = {
+      red: {
+        heroImg: "assets/img/crab-red.jpg",
+        title: "한 마리만 쪄도<br>상 다리 휘는 가성비.",
+        lead: "강원 동해안 당일 직송 홍게. 대게·킹크랩보다 착한 가격에 달큰한 육즙과 꽉 찬 살을 온 가족이 배부르게 즐기세요.",
+        origin: "강원 동해안 당일 직송",
+        rec: [["2~3인", "2kg"], ["3~4인", "3kg"], ["대가족", "4~5kg"]],
+        steps: [
+          ["STEP 01 · 20분", "찬물에 짠기 빼기", "수돗물에 15~20분 담가두면 적당한 짠기가 빠져 훨씬 맛있어요."],
+          ["STEP 02 · 배 위", "배가 하늘로 15분 찜", "그윽한 내장이 흘러내리지 않게 반드시 배가 위로 가게 쪄주세요."],
+          ["STEP 03 · 5분 뜸", "뜸 들이고 바로 한 상", "불 끄고 5분 뜸 들인 뒤 드시면 육즙이 꽉 차오릅니다."]
+        ]
+      },
+      snow: {
+        heroImg: "assets/img/crab-snow.jpg",
+        title: "껍데기가 아니라,<br>살을 삽니다.",
+        lead: "마가단·동사할린·프리모리 제철 러시아 백대게. 달큰한 다리 살과 녹진한 게딱지 내장이 80% 이상 꽉 찬 개체만 골라 보냅니다.",
+        origin: "러시아 제철 해역",
+        rec: [["2인", "1~1.5kg"], ["3~4인", "2~2.5kg"], ["5~6인", "3kg+"]],
+        steps: [
+          ["STEP 01 · 15분", "찬물 기절시키기", "배가 위로 가게 뒤집어 수돗물에 10~15분 담가 기절시켜 주세요."],
+          ["STEP 02 · 배 위", "배가 하늘로 찜", "물에 닿지 않게 찜판 위에 배가 위로 가도록 올리고 15~20분 찌세요."],
+          ["STEP 03 · 5분 뜸", "뜸 들이고 바로 식사", "불을 끄고 5분 정도 뜸을 들이면 촉촉한 살이 완성됩니다."]
+        ]
+      },
+      king: {
+        heroImg: "assets/img/crab-king.jpg?v=63",
+        title: "입안 가득 차오르는<br>압도적 통살.",
+        lead: "러시아 직수입 레드 킹크랩 특대 선별. 묵직한 다리마다 단맛 나는 통살이 80% 이상 꽉 들어찬 정품만 출고합니다.",
+        origin: "러시아 레드 킹크랩",
+        rec: [["2인", "2~2.5kg"], ["3~4인", "3~3.5kg"], ["대가족", "3.5kg+"]],
+        steps: [
+          ["STEP 01 · 자숙 5분", "자숙은 5~7분 데우기", "이미 쪄서 보낸 자숙은 찜기에 5~7분만 살짝 데워 드세요."],
+          ["STEP 02 · 생물 25분", "찬물 15분 + 25분 찜", "생물은 찬물 15분 기절 후 배가 위로 가게 20~25분 찌세요."],
+          ["STEP 03 · 손질", "가위로 세로 손질", "다리 마디를 따라 가위로 세로로 잘라내면 통살이 쏙 빠집니다."]
+        ]
+      }
+    };
+
     function openDetail(pid) {
       const prod = state.products.find((x) => x.id === pid);
       if (!prod) return;
+      const d = DETAIL_DATA[pid] || DETAIL_DATA.snow;
       const ch = (prod.links && prod.links[sellerKey]) || { naver: "", coupang: "", karrot: "", tpirates: "" };
       document.getElementById("detailModalTitle").textContent = `${prod.name} · 상세페이지`;
       const body = document.getElementById("detailModalBody");
-      body.innerHTML = `<img src="assets/img/detail-${prod.id}.jpg?v=65" alt="${prod.name} 상세페이지" class="detail-full-img">`;
+      body.innerHTML = `
+        <div class="dt-page">
+          <div class="dt-topbar">
+            <strong>먹어보시게</strong>
+            <span>CRAB ATELIER · FROM SEA TO TABLE</span>
+          </div>
+          <img src="${d.heroImg}" alt="${prod.name}" class="dt-hero-img">
+          <div class="dt-guarantee-strip">
+            <strong>80%</strong>
+            <span>보장 수율 미달 시 100% 전액 환불 · 수령 24시간 이내 사진 2장 접수</span>
+          </div>
+          <div class="dt-intro">
+            <h4>${d.title}</h4>
+            <p>${d.lead}</p>
+            <div class="dt-meta-row">
+              <div><span>원산지</span><strong>${d.origin}</strong></div>
+              <div><span>선별 기준</span><strong>수율 80%+ 선별</strong></div>
+              <div><span>출고 마감</span><strong>평일 14시 당일 출고</strong></div>
+            </div>
+          </div>
+
+          <div class="dt-sec">
+            <span class="dt-kicker">01 · YIELD 80% STANDARD</span>
+            <h5>수율 80%, 숫자가 아니라 꽉 찬 살입니다</h5>
+            <p>먹어보시게는 껍데기만 무거운 게가 아니라 배딱지가 단단하고 다리 살이 80% 이상 꽉 찬 개체만 선별해 보냅니다.</p>
+            <img src="assets/img/leg-meat.jpg" alt="꽉 찬 다리 살 단면" class="dt-main-img">
+            <div class="dt-two-col">
+              <div class="dt-sub-card">
+                <img src="assets/img/yield-shell.jpg" alt="집게발과 내장">
+                <p>집게발 통살 & 고소한 게딱지 내장</p>
+              </div>
+              <div class="dt-sub-card">
+                <img src="assets/img/live-tank-wide.jpg" alt="대형 활어 수조">
+                <p>대형 해수 수조 직접 선별 출고</p>
+              </div>
+            </div>
+            <div class="dt-refund-bar">
+              <span>수율 80% 미만 시 100% 전액 환불</span>
+              <strong>80%</strong>
+            </div>
+          </div>
+
+          <div class="dt-sec dt-sec-tint">
+            <span class="dt-kicker">02 · LIVE OR STEAMED</span>
+            <h5>생물로 받을까, 자숙으로 받을까</h5>
+            <p>집에서 찌는 재미를 원하시면 생물, 바로 편하게 드시려면 스팀 자숙을 선택하세요.</p>
+            <img src="assets/img/hero.jpg" alt="자숙 대게 한 상" class="dt-main-img">
+            <div class="dt-two-col">
+              <div class="dt-compare-card">
+                <h6>생물 · 활게</h6>
+                <ul>
+                  <li>수령 직후 직접 쪄 먹는 맛</li>
+                  <li>택배 이동 중 감량 10~15%</li>
+                  <li>아이스박스 빙장 포장 발송</li>
+                </ul>
+              </div>
+              <div class="dt-compare-card">
+                <h6>자숙 · 당일 스팀 찜</h6>
+                <ul>
+                  <li>위생 스팀 라인에서 딱 맞게 찜</li>
+                  <li>5분만 데워 바로 즐기는 간편함</li>
+                  <li>캠핑·가족 모임·손님상 추천</li>
+                </ul>
+              </div>
+            </div>
+            <div class="dt-navy-box">
+              <h6>찜하면 무게가 자연 감량됩니다</h6>
+              <p>자숙(찜)은 열을 가해 수분이 빠져 20~30% 무게 감량이 자연 발생합니다.</p>
+              <table class="dt-weight-table">
+                <tr><td>1kg 기준 (생물 1kg 선별)</td><td>찜 후 약 700~800g</td></tr>
+                <tr><td>2kg 기준 (생물 2kg 선별)</td><td>찜 후 약 1.4~1.6kg</td></tr>
+                <tr><td>3kg 기준 (생물 3kg 선별)</td><td>찜 후 약 2.1~2.4kg</td></tr>
+              </table>
+            </div>
+            <div class="dt-weight-row">
+              ${d.rec.map(([who, w]) => `<div class="dt-weight-pill"><span>${who}</span><strong>${w}</strong></div>`).join("")}
+            </div>
+          </div>
+
+          <div class="dt-sec">
+            <span class="dt-kicker">03 · HOW TO COOK &amp; EAT</span>
+            <h5>집에서도 실패 없이, 가장 맛있게 먹는 법</h5>
+            <div class="dt-steps">
+              ${d.steps.map(([num, t, desc]) => `<div class="dt-step"><span>${num}</span><strong>${t}</strong><p>${desc}</p></div>`).join("")}
+            </div>
+            <div class="dt-two-col">
+              <div class="dt-sub-card">
+                <img src="assets/img/yield-leg.jpg" alt="가위 손질">
+                <p>가위로 세로 손질해 쏙 빼 먹기</p>
+              </div>
+              <div class="dt-sub-card">
+                <img src="assets/img/steam-facility.jpg" alt="스팀 자숙 설비">
+                <p>게딱지 볶음밥·라면까지 완벽 마무리</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-footer-promise">
+            <h5>수율 80% 미달이면, 전액 환불합니다</h5>
+            <div class="dt-promise-grid">
+              <div><span>01</span><strong>수령 당일~익일</strong></div>
+              <div><span>02</span><strong>사진 2장 전송</strong></div>
+              <div><span>03</span><strong>즉시 100% 환불</strong></div>
+            </div>
+            <div class="dt-cs">문의·환불 접수: 010-3982-0609 · 010-3738-3087 | 먹어보시게</div>
+          </div>
+        </div>
+      `;
       body.scrollTop = 0;
 
       const foot = document.getElementById("detailModalFoot");
