@@ -18,7 +18,218 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=21">
+<style>
+/* CRITICAL LUXURY EDITORIAL HERO & THEME */
+:root {
+  --bg-dark: #141210;
+  --bg-card: #1d1a16;
+  --bg-cream: #faf7f2;
+  --bg-white: #ffffff;
+  --gold: #c7a05a;
+  --gold-dark: #8c6a2b;
+  --gold-soft: #f0dfb8;
+  --ink-dark: #181512;
+  --ink-muted: #5e574e;
+  --line-light: #e5ded3;
+  --line-dark: rgba(255,255,255,0.12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  background: var(--bg-cream);
+  color: var(--ink-dark);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+.wrap { width: min(1160px, 100% - 36px); margin: 0 auto; }
+
+/* Dispatch bar */
+.dispatch-bar {
+  background: #141210;
+  color: #f0dfb8;
+  font-size: 13px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.dispatch-inner { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.dispatch-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cd964; box-shadow: 0 0 8px #4cd964; flex-shrink: 0; }
+.dispatch-bar strong { color: #fff; }
+
+/* Header */
+.site-head {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(20, 18, 16, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+}
+.head-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-ko { font-family: "Gowun Batang", serif; font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+.brand-en { font-family: "Cormorant Garamond", serif; font-size: 10px; letter-spacing: 0.24em; color: var(--gold); margin-top: 2px; }
+.head-nav { display: flex; gap: 26px; font-size: 14px; color: rgba(255,255,255,0.85); }
+.head-nav a:hover { color: var(--gold-soft); }
+.head-actions { display: flex; align-items: center; gap: 10px; }
+.head-cta {
+  background: var(--gold); color: #141210; font-weight: 700;
+  padding: 9px 18px; border-radius: 999px; font-size: 13px;
+}
+.menu-btn {
+  display: none; background: none; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+  width: 38px; height: 38px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer;
+}
+.menu-btn span { width: 18px; height: 1.5px; background: #fff; display: block; }
+.mobile-menu {
+  background: #191613; color: #fff; padding: 16px; border-bottom: 1px solid var(--line-dark);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu a { padding: 10px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); color: #fff; }
+
+/* EDITORIAL LUXURY HERO (Bright, Gourmet, 10-Year Pro Quality) */
+.hero-editorial {
+  background: radial-gradient(circle at 75% 40%, #ffffff 0%, #f7f2e8 60%, #ece3d2 100%);
+  padding: 60px 0 68px;
+  border-bottom: 1px solid var(--line-light);
+  overflow: hidden;
+}
+.hero-ed-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-eyebrow {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 0.24em;
+  font-size: 13px;
+  font-weight: 700;
+  color: #947132;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: #947132;
+}
+.hero-title {
+  font-family: "Gowun Batang", serif;
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.22;
+  margin: 0 0 18px;
+  font-weight: 700;
+  color: #1a1714;
+  letter-spacing: -0.03em;
+}
+.hero-title em {
+  font-style: normal;
+  color: #b07d2b;
+  position: relative;
+}
+.hero-sub {
+  font-size: clamp(15px, 1.5vw, 17px);
+  color: #524b42;
+  margin: 0 0 32px;
+  line-height: 1.65;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+.btn-dark {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #181512; color: #f0dfb8; font-weight: 700;
+  padding: 15px 28px; border-radius: 12px; font-size: 15px;
+  box-shadow: 0 10px 24px rgba(24, 21, 20, 0.18);
+  transition: transform .15s ease, background .15s ease;
+}
+.btn-dark:hover { background: #2c2722; transform: translateY(-1px); }
+.btn-ghost-dark {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #ffffff; color: #181512; border: 1px solid #d5cbba;
+  padding: 15px 24px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+.btn-ghost-dark:hover { border-color: #181512; }
+
+.hero-stats-light {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid #ded5c5;
+  padding-top: 22px;
+}
+.hero-stats-light .stat-item strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  color: #8c6a2b;
+  font-family: "Pretendard Variable", sans-serif;
+}
+.hero-stats-light .stat-item span {
+  font-size: 12.5px;
+  color: #635b51;
+  display: block;
+  margin-top: 2px;
+}
+
+.hero-photo-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 60px rgba(32, 26, 20, 0.18);
+  border: 1px solid rgba(184, 147, 82, 0.35);
+  background: #fff;
+}
+.hero-photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.hero-photo-frame:hover img {
+  transform: scale(1.02);
+}
+.hero-seal {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(20, 17, 15, 0.92);
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(226, 199, 146, 0.5);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+}
+.hero-seal span { display: block; font-size: 11px; color: var(--gold-soft); letter-spacing: 0.08em; font-weight: 600; }
+.hero-seal strong { display: block; font-size: 26px; line-height: 1.1; color: #fff; margin: 2px 0; font-weight: 800; }
+.hero-seal small { display: block; font-size: 11px; color: rgba(255,255,255,0.8); }
+
+@media (max-width: 960px) {
+  .hero-ed-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-ed-media { order: -1; }
+  .head-nav { display: none; }
+  .menu-btn { display: flex; }
+}
+@media (max-width: 640px) {
+  .hero-stats-light { grid-template-columns: 1fr; gap: 12px; }
+}
+</style>
+<link rel="stylesheet" href="assets/css/style.css?v=35">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,21 +290,21 @@
 </div>
 
 <main id="main">
-  <!-- HERO -->
+  <!-- EDITORIAL HERO (Bright, Appetizing, High-end Gourmet Quality) -->
   <section class="hero-editorial" id="top">
     <div class="wrap hero-ed-grid">
       <div class="hero-ed-copy">
         <div class="hero-eyebrow">NORKO AQUA WORLD · DIRECT SUPPLY</div>
         <h1 class="hero-title">빈 껍데기 걱정 끝,<br><em>살로만</em> 승부합니다.</h1>
-        <p class="hero-sub">수입사 대형 활수조에서 바로 선별한 러시아 대게 · 레드 킹크랩 · 동해안 홍게.<br>보장 수율 80%, 미달 시 100% 전액 환불을 약속합니다.</p>
+        <p class="hero-sub">수입사 대형 활수조에서 바로 선별한 러시아 대게 · 레드 킹크랩 · 동해안 홍게.<br><strong>보장 수율 80%</strong>, 미달 시 100% 전액 환불을 약속합니다.</p>
         <div class="hero-ctas">
           <a class="btn-dark" href="#lineup">스마트스토어 · 쿠팡 구매하기</a>
           <a class="btn-ghost-dark" href="#facility">현장 영상 직접 보기</a>
         </div>
         <div class="hero-stats-light">
-          <div class="stat-item"><strong>80%+</strong><span>보장 수율 · 미달 시 100% 환불</span></div>
-          <div class="stat-item"><strong>생물 · 자숙</strong><span>당일 스팀 라인 선택 발송</span></div>
-          <div class="stat-item"><strong>전국 익일</strong><span>아이스박스 냉장 직배송</span></div>
+          <div class="stat-item"><strong>80%+</strong><span>보장 수율 · 100% 환불</span></div>
+          <div class="stat-item"><strong>생물 · 자숙</strong><span>당일 스팀 라인 선택</span></div>
+          <div class="stat-item"><strong>전국 익일</strong><span>아이스박스 냉장 배송</span></div>
         </div>
       </div>
       <div class="hero-ed-media">
@@ -102,7 +313,7 @@
           <div class="hero-seal">
             <span>보장 수율</span>
             <strong>80%</strong>
-            <small>미달 시 전액 환불</small>
+            <small>미달 시 100% 환불</small>
           </div>
         </div>
       </div>
@@ -322,6 +533,6 @@
   </div>
 </div>
 
-<script src="assets/js/app.js?v=21"></script>
+<script src="assets/js/app.js?v=35"></script>
 </body>
 </html>
