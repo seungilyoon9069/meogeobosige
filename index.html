@@ -16,22 +16,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.css">
 <style>
-/* CRITICAL LUXURY EDITORIAL HERO & THEME */
+@font-face {
+  font-family: 'GmarketSansBold';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
+/* CRITICAL LUXURY OCEAN THEME */
 :root {
-  --bg-dark: #141210;
-  --bg-card: #1d1a16;
-  --bg-cream: #faf7f2;
+  --bg-dark: #062134;
+  --bg-card: #0a2d44;
+  --bg-cream: #f4fafc;
   --bg-white: #ffffff;
-  --gold: #c7a05a;
-  --gold-dark: #8c6a2b;
-  --gold-soft: #f0dfb8;
-  --ink-dark: #181512;
-  --ink-muted: #5e574e;
-  --line-light: #e5ded3;
-  --line-dark: rgba(255,255,255,0.12);
+  --gold: #38b6dc;
+  --gold-dark: #095c7d;
+  --gold-soft: #bceeff;
+  --ink-dark: #062236;
+  --ink-muted: #2f5166;
+  --line-light: #d3e7ef;
+  --line-dark: rgba(145, 222, 248, 0.18);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -50,11 +57,11 @@ button, input, select { font: inherit; }
 
 /* Dispatch bar */
 .dispatch-bar {
-  background: #141210;
-  color: #f0dfb8;
+  background: #041928;
+  color: #bceeff;
   font-size: 13px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(145, 222, 248, 0.14);
 }
 .dispatch-inner { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
 .dispatch-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cd964; box-shadow: 0 0 8px #4cd964; flex-shrink: 0; }
@@ -63,21 +70,23 @@ button, input, select { font: inherit; }
 /* Header */
 .site-head {
   position: sticky; top: 0; z-index: 60;
-  background: rgba(20, 18, 16, 0.95);
+  background: rgba(6, 30, 48, 0.92);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(145, 222, 248, 0.16);
   color: #fff;
 }
 .head-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .brand { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-ko { font-family: "Gowun Batang", serif; font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
-.brand-en { font-family: "Cormorant Garamond", serif; font-size: 10px; letter-spacing: 0.24em; color: var(--gold); margin-top: 2px; }
-.head-nav { display: flex; gap: 26px; font-size: 14px; color: rgba(255,255,255,0.85); }
-.head-nav a:hover { color: var(--gold-soft); }
+.brand-ko { font-family: "GmarketSansBold", "Pretendard Variable", sans-serif; font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+.brand-en { font-family: "Cormorant Garamond", serif; font-size: 10px; letter-spacing: 0.24em; color: #7cd9f5; margin-top: 2px; }
+.head-nav { display: flex; gap: 26px; font-size: 14px; color: rgba(235, 248, 255, 0.88); font-weight: 500; }
+.head-nav a:hover { color: #7cd9f5; }
 .head-actions { display: flex; align-items: center; gap: 10px; }
 .head-cta {
-  background: var(--gold); color: #141210; font-weight: 700;
+  background: linear-gradient(135deg, #27b5e0 0%, #0d7aa3 100%);
+  color: #ffffff; font-weight: 700;
   padding: 9px 18px; border-radius: 999px; font-size: 13px;
+  box-shadow: 0 4px 12px rgba(13, 122, 163, 0.35);
 }
 .menu-btn {
   display: none; background: none; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
@@ -109,7 +118,7 @@ button, input, select { font: inherit; }
   letter-spacing: 0.24em;
   font-size: 13px;
   font-weight: 700;
-  color: #947132;
+  color: #0b688c;
   margin-bottom: 14px;
   display: flex;
   align-items: center;
@@ -119,28 +128,31 @@ button, input, select { font: inherit; }
   content: "";
   display: inline-block;
   width: 24px;
-  height: 1px;
-  background: #947132;
+  height: 1.5px;
+  background: #0b688c;
 }
 .hero-title {
-  font-family: "Gowun Batang", serif;
-  font-size: clamp(34px, 4.4vw, 54px);
-  line-height: 1.22;
+  font-family: "GmarketSansBold", "Pretendard Variable", sans-serif;
+  font-size: clamp(32px, 4.3vw, 50px);
+  line-height: 1.24;
   margin: 0 0 18px;
   font-weight: 700;
-  color: #1a1714;
+  color: #062236;
   letter-spacing: -0.03em;
 }
 .hero-title em {
   font-style: normal;
-  color: #b07d2b;
-  position: relative;
+  color: #0a78a3;
+  background: linear-gradient(120deg, #065a82 0%, #0d92ba 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .hero-sub {
   font-size: clamp(15px, 1.5vw, 17px);
-  color: #524b42;
+  color: #1d4257;
   margin: 0 0 32px;
   line-height: 1.65;
+  font-weight: 500;
 }
 .hero-ctas {
   display: flex;
@@ -150,37 +162,39 @@ button, input, select { font: inherit; }
 }
 .btn-dark {
   display: inline-flex; align-items: center; justify-content: center;
-  background: #181512; color: #f0dfb8; font-weight: 700;
+  background: linear-gradient(135deg, #093957 0%, #062338 100%);
+  color: #ffffff; font-weight: 700;
   padding: 15px 28px; border-radius: 12px; font-size: 15px;
-  box-shadow: 0 10px 24px rgba(24, 21, 20, 0.18);
-  transition: transform .15s ease, background .15s ease;
+  box-shadow: 0 10px 24px rgba(6, 35, 56, 0.25);
+  transition: transform .15s ease, filter .15s ease;
 }
-.btn-dark:hover { background: #2c2722; transform: translateY(-1px); }
+.btn-dark:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .btn-ghost-dark {
   display: inline-flex; align-items: center; justify-content: center;
-  background: #ffffff; color: #181512; border: 1px solid #d5cbba;
-  padding: 15px 24px; border-radius: 12px; font-size: 15px; font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  background: rgba(255,255,255,0.9); color: #062338; border: 1.5px solid #9fd2e5;
+  padding: 15px 24px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  box-shadow: 0 4px 12px rgba(6, 35, 56, 0.08);
 }
-.btn-ghost-dark:hover { border-color: #181512; }
+.btn-ghost-dark:hover { border-color: #095c7d; background: #fff; }
 
 .hero-stats-light {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  border-top: 1px solid #ded5c5;
+  border-top: 1px solid rgba(11, 104, 140, 0.2);
   padding-top: 22px;
 }
 .hero-stats-light .stat-item strong {
   display: block;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
-  color: #8c6a2b;
-  font-family: "Pretendard Variable", sans-serif;
+  color: #085c80;
+  font-family: "GmarketSansBold", "Pretendard Variable", sans-serif;
 }
 .hero-stats-light .stat-item span {
   font-size: 12.5px;
-  color: #635b51;
+  color: #274c61;
+  font-weight: 500;
   display: block;
   margin-top: 2px;
 }
@@ -229,7 +243,7 @@ button, input, select { font: inherit; }
   .hero-stats-light { grid-template-columns: 1fr; gap: 12px; }
 }
 </style>
-<link rel="stylesheet" href="assets/css/style.css?v=40">
+<link rel="stylesheet" href="assets/css/style.css?v=43">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -317,15 +331,11 @@ button, input, select { font: inherit; }
         </div>
       </div>
     </div>
-    <div class="coast-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-        <path d="M0,38 C240,86 480,0 720,42 C960,84 1200,12 1440,46 L1440,90 L0,90 Z" fill="rgba(255, 255, 255, 0.65)"/>
-        <path d="M0,54 C320,10 640,88 960,44 C1180,14 1340,56 1440,62 L1440,90 L0,90 Z" fill="rgba(205, 237, 247, 0.95)"/>
-      </svg>
-    </div>
+    <div class="coast-blend" aria-hidden="true"></div>
   </section>
 
   <div class="underwater-zone">
+  <canvas id="oceanLifeCanvas" aria-hidden="true"></canvas>
   <!-- 3대 품목 & 외부 스토어 연결 -->
   <section class="section lineup-sec" id="lineup">
     <div class="wrap">
@@ -520,6 +530,7 @@ button, input, select { font: inherit; }
   </div>
 </div>
 
-<script src="assets/js/app.js?v=40"></script>
+<script src="assets/js/ocean-life.js?v=43"></script>
+<script src="assets/js/app.js?v=43"></script>
 </body>
 </html>

@@ -179,7 +179,7 @@ button, input, select { font: inherit; }
   display: inline-block; font-family: "Cormorant Garamond", serif;
   letter-spacing: 0.2em; font-size: 12px; color: #8c6a2b; font-weight: 600; margin-bottom: 6px;
 }
-.sec-title { font-family: "Gowun Batang", serif; font-size: clamp(26px, 3.6vw, 36px); margin: 0 0 10px; }
+.sec-title { font-family: "GmarketSansBold", "Pretendard Variable", sans-serif; font-size: clamp(24px, 3.4vw, 34px); margin: 0 0 10px; letter-spacing: -0.02em; }
 .sec-desc { margin: 0; color: var(--ink-muted); font-size: 15px; }
 
 /* Products */
@@ -202,7 +202,7 @@ button, input, select { font: inherit; }
 }
 .product-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .prod-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.prod-head h3 { margin: 0; font-size: 20px; font-family: "Gowun Batang", serif; }
+.prod-head h3 { margin: 0; font-size: 20px; font-family: "GmarketSansBold", "Pretendard Variable", sans-serif; color: #062236; }
 .prod-origin { font-size: 12px; color: var(--ink-muted); }
 .prod-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
 .opt-group { display: flex; flex-direction: column; gap: 5px; }
@@ -284,7 +284,7 @@ button, input, select { font: inherit; }
   background: #fff; border: 1px solid var(--line-light); border-radius: 22px; padding: 34px;
   display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center;
 }
-.yield-copy h2 { font-family: "Gowun Batang", serif; font-size: clamp(24px, 3vw, 32px); margin: 6px 0 12px; }
+.yield-copy h2 { font-family: "GmarketSansBold", "Pretendard Variable", sans-serif; font-size: clamp(23px, 2.9vw, 31px); margin: 6px 0 12px; color: #062236; }
 .yield-list { margin: 14px 0 0; padding-left: 18px; color: var(--ink-muted); font-size: 14px; }
 .yield-list li { margin-bottom: 6px; }
 .yield-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -386,31 +386,28 @@ button, input, select { font: inherit; }
 .btn-mini { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line-light); background: #fff; cursor: pointer; font-size: 12.5px; font-weight: 700; }
 .btn-mini.primary { background: var(--ink-dark); color: var(--gold-soft); border-color: var(--ink-dark); }
 
-/* Ocean Surface Hero & Wave Divider (Coastal Scenery Backdrop) */
+/* Ocean Surface Hero & Seamless Blend (Zero Hard Line) */
 .hero-editorial.ocean-surface {
   position: relative;
   background-color: #eef7f9;
   background-image:
-    linear-gradient(108deg, rgba(255, 253, 248, 0.90) 0%, rgba(246, 251, 253, 0.74) 48%, rgba(218, 242, 248, 0.36) 100%),
+    linear-gradient(108deg, rgba(255, 253, 248, 0.90) 0%, rgba(246, 251, 253, 0.72) 48%, rgba(212, 240, 248, 0.34) 100%),
     url("../img/coast-bg.jpg") !important;
   background-size: cover !important;
   background-position: center 62% !important;
-  padding-bottom: 104px !important;
+  padding-bottom: 118px !important;
   border-bottom: none !important;
 }
-.coast-wave {
+.coast-blend {
   position: absolute;
-  left: 0; right: 0; bottom: -2px;
-  height: 86px;
+  left: 0; right: 0; bottom: 0;
+  height: 110px;
+  background: linear-gradient(180deg, rgba(202, 236, 246, 0) 0%, rgba(202, 236, 246, 0.65) 55%, rgba(196, 233, 245, 0.96) 100%);
   pointer-events: none;
-  overflow: hidden;
   z-index: 2;
 }
-.coast-wave svg {
-  width: 100%; height: 100%; display: block;
-}
 
-/* Underwater Depth Journey (Real Underwater God Rays Backdrop) */
+/* Seamless Underwater Depth Journey (Single Continuous Gradient + Live Ocean Canvas) */
 .underwater-zone {
   position: relative;
   background-color: #062134;
@@ -418,43 +415,63 @@ button, input, select { font: inherit; }
   background-size: cover;
   background-position: center top;
   background-attachment: fixed;
+  overflow: hidden;
+}
+.underwater-zone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(196, 233, 245, 0.94) 0%,
+    rgba(132, 204, 228, 0.68) 14%,
+    rgba(22, 86, 120, 0.62) 34%,
+    rgba(10, 44, 68, 0.78) 58%,
+    rgba(5, 24, 40, 0.88) 82%,
+    rgba(2, 11, 21, 0.96) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+#oceanLifeCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.underwater-zone > section {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
 }
 @media (max-width: 960px) {
   .underwater-zone { background-attachment: scroll; }
 }
 
-.lineup-sec {
-  background: linear-gradient(180deg, rgba(205, 237, 247, 0.88) 0%, rgba(155, 214, 234, 0.62) 55%, rgba(28, 108, 146, 0.58) 100%);
-  position: relative;
-}
-.lineup-sec .sec-kicker { color: #094b63; }
-.lineup-sec .sec-title { color: #052230; text-shadow: 0 1px 12px rgba(255,255,255,0.45); }
-.lineup-sec .sec-desc { color: #0f3b4f; font-weight: 500; }
+.lineup-sec .sec-kicker { color: #084861; }
+.lineup-sec .sec-title { color: #04202e; text-shadow: 0 1px 14px rgba(255,255,255,0.5); }
+.lineup-sec .sec-desc { color: #0c3649; font-weight: 500; }
 .lineup-sec .product-card {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 20px 46px rgba(4, 34, 52, 0.22);
 }
 
-.facility-sec {
-  background: linear-gradient(180deg, rgba(16, 68, 96, 0.72) 0%, rgba(8, 38, 58, 0.84) 100%) !important;
-}
 .facility-sec .sec-kicker { color: #8be0f7; }
 .facility-sec .video-card,
 .facility-sec .photo-tile {
-  background: rgba(9, 32, 48, 0.76);
+  background: rgba(9, 32, 48, 0.78);
   backdrop-filter: blur(10px);
-  border-color: rgba(139, 224, 247, 0.22);
+  border-color: rgba(139, 224, 247, 0.24);
 }
 
-.guide-sec {
-  background: linear-gradient(180deg, rgba(8, 38, 58, 0.84) 0%, rgba(4, 24, 38, 0.90) 100%);
-  color: #eef9fd;
-}
+.guide-sec { color: #eef9fd; }
 .guide-sec .sec-kicker { color: #8be0f7; }
 .guide-sec .sec-title { color: #ffffff; }
-.guide-sec .sec-desc { color: rgba(220, 243, 252, 0.84); }
+.guide-sec .sec-desc { color: rgba(220, 243, 252, 0.86); }
 .guide-sec .guide-table-wrap,
 .guide-sec .guide-rank-card {
   background: rgba(255, 255, 255, 0.96);
@@ -464,9 +481,6 @@ button, input, select { font: inherit; }
   box-shadow: 0 18px 40px rgba(2, 12, 20, 0.38);
 }
 
-.yield-sec {
-  background: linear-gradient(180deg, rgba(4, 24, 38, 0.90) 0%, rgba(2, 12, 22, 0.95) 100%);
-}
 .yield-sec .yield-box {
   background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(139, 224, 247, 0.38);
