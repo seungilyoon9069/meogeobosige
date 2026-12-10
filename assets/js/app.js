@@ -284,7 +284,7 @@
           <img src="${d.heroImg}" alt="${prod.name}" class="dt-hero-img">
           <div class="dt-guarantee-strip">
             <strong>80%</strong>
-            <span>보장 수율 미달 시 100% 전액 환불 · 수령 24시간 이내 사진 2장 접수</span>
+            <span>보장 수율 80% · 기준 미달 시 100% 전액 환불 책임 보증</span>
           </div>
           <div class="dt-intro">
             <h4>${d.title}</h4>
@@ -373,13 +373,13 @@
           </div>
 
           <div class="dt-footer-promise">
-            <h5>수율 80% 미달이면, 전액 환불합니다</h5>
+            <h5>수율 80% 미달 시, 100% 전액 환불합니다</h5>
             <div class="dt-promise-grid">
-              <div><span>01</span><strong>수령 당일~익일</strong></div>
-              <div><span>02</span><strong>사진 2장 전송</strong></div>
-              <div><span>03</span><strong>즉시 100% 환불</strong></div>
+              <div><span>01</span><strong>80%+ 엄선 출고</strong></div>
+              <div><span>02</span><strong>수령 당일 접수</strong></div>
+              <div><span>03</span><strong>기준 미달 시 100% 환불</strong></div>
             </div>
-            <div class="dt-cs">문의·환불 접수: 010-3982-0609 · 010-3738-3087 | 먹어보시게</div>
+            <div class="dt-cs">문의·접수: 010-3982-0609 · 010-3738-3087 | 먹어보시게</div>
           </div>
         </div>
       `;
@@ -828,7 +828,7 @@
       return "<strong>평일 오후 2시(14:00)</strong> 전 결제 건은 당일 선별 출고되어 보통 <strong>다음 날 도착</strong>합니다. 주말·공휴일 주문은 돌아오는 평일 첫 출고로 나갑니다.";
     }
     if (/환불|수율|보장|교환|빈|살이|사진|보상/.test(q)) {
-      return "먹어보시게는 <strong>보장 수율 80%</strong>를 약속드립니다. 수령 후 <strong>24시간 이내</strong>에 다리 단면이 보이는 사진 2장을 문자(<a href=\"tel:010-3982-0609\">010-3982-0609</a> · <a href=\"tel:010-3738-3087\">010-3738-3087</a>)로 보내주시면 즉시 100% 환불 또는 재발송해 드려요.";
+      return "먹어보시게는 <strong>보장 수율 80%</strong> 이상 정품만 엄선해 출고합니다. 수령 당일 고객센터(<a href=\"tel:010-3982-0609\">010-3982-0609</a> · <a href=\"tel:010-3738-3087\">010-3738-3087</a>)로 접수해 주시면 확인 후 기준 미달 시 100% 환불 또는 재발송으로 책임지고 처리해 드려요.";
     }
     if (/추천|홍게|대게|킹크랩|아이|가족|선물|차이|뭐가/.test(q)) {
       return "가족·가성비 식사로는 달큰한 <strong>동해안 홍게</strong>, 꽉 찬 다리살과 수율 80% 보장을 원하시면 가장 인기 있는 <strong>러시아 대게</strong>, 명절·중요한 선물이나 압도적 크기를 원하시면 <strong>레드 킹크랩</strong>을 추천드립니다!";
