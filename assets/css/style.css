@@ -856,19 +856,17 @@ button, input, select { font: inherit; }
   border-bottom: 1px solid rgba(243, 112, 33, 0.28);
 }
 .qna-bot-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   background: linear-gradient(135deg, #f37021, #d45512);
   color: #ffffff;
-  font-weight: 800;
-  font-size: 13.5px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 4px 12px rgba(243, 112, 33, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 6px 14px rgba(243, 112, 33, 0.42);
 }
 .qna-bot-head strong { display: block; color: #fff; font-size: 15px; }
 .qna-bot-head span { display: block; color: rgba(226, 240, 248, 0.78); font-size: 12px; }
