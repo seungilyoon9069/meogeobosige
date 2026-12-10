@@ -275,20 +275,42 @@ button, input, select { font: inherit; }
 .photo-tile figcaption { padding: 8px 10px; font-size: 12px; color: rgba(255,255,255,0.8); text-align: center; }
 
 /* Season Guide */
-.guide-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: start; }
-.guide-table-wrap { background: #fff; border: 1px solid var(--line-light); border-radius: 18px; overflow-x: auto; }
-.guide-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
-.guide-table th, .guide-table td { padding: 14px 15px; border-bottom: 1px solid var(--line-light); text-align: left; vertical-align: top; }
-.guide-table thead th { background: #1d1a16; color: var(--gold-soft); font-weight: 700; }
-.guide-table tbody th { background: #faf7f0; font-weight: 700; width: 110px; }
-.tag-warm { color: #b93c28; }
-.tag-cool { color: #1d5fa7; }
-.guide-cards { display: flex; flex-direction: column; gap: 12px; }
-.guide-rank-card { background: #fff; border: 1px solid var(--line-light); border-radius: 16px; padding: 16px 18px; }
-.rank-label { font-size: 12px; font-weight: 700; color: #8c6a2b; display: block; margin-bottom: 4px; }
-.rank-flow { margin: 0; font-size: 17px; font-weight: 800; }
-.rank-flow span { color: var(--gold); margin: 0 4px; }
-.rank-note { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+.guide-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: stretch; }
+.guide-table-wrap {
+  height: 100%;
+  background: rgba(6, 24, 42, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 199, 146, 0.28);
+  border-radius: 20px;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 22px 48px rgba(2, 10, 20, 0.34);
+}
+.guide-table { width: 100%; height: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; color: rgba(242, 248, 252, 0.92); }
+.guide-table th, .guide-table td { padding: 18px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left; vertical-align: middle; line-height: 1.55; }
+.guide-table tbody tr:last-child th, .guide-table tbody tr:last-child td { border-bottom: none; }
+.guide-table thead th { background: rgba(226, 199, 146, 0.14); color: #f4dfba; font-weight: 700; letter-spacing: -0.01em; border-bottom: 1px solid rgba(226, 199, 146, 0.24); }
+.guide-table tbody th { background: rgba(255, 255, 255, 0.04); color: #d4e8f5; font-weight: 700; width: 108px; }
+.tag-warm { color: #ff9c7d; font-weight: 700; }
+.tag-cool { color: #82dcff; font-weight: 700; }
+.guide-cards { height: 100%; display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; }
+.guide-rank-card {
+  display: flex; flex-direction: column; justify-content: center;
+  background: rgba(6, 24, 42, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 199, 146, 0.24);
+  border-left: 3px solid #e2c792;
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: 0 16px 36px rgba(2, 10, 20, 0.26);
+}
+.rank-label { font-size: 12px; font-weight: 700; color: #e2c792; letter-spacing: 0.04em; display: block; margin-bottom: 6px; }
+.rank-flow { margin: 0; font-size: 17.5px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em; }
+.rank-flow span { color: #e2c792; margin: 0 5px; }
+.rank-note { margin: 0; font-size: 13.8px; color: rgba(224, 238, 248, 0.88); line-height: 1.55; }
 
 /* Yield Guarantee */
 .yield-box {
