@@ -329,7 +329,7 @@
 
   renderProducts();
 
-  // Underwater Micro-Bubble Effect on Click/Tap + Ambient Deep-Sea Bubbles
+  // Above-Water (Coastline) Sparkle Ripple vs Underwater Bubble Effect
   const bubbleStyle = document.createElement("style");
   bubbleStyle.textContent = `
     .sea-bubble {
@@ -343,21 +343,52 @@
       will-change: transform, opacity;
       animation: bubbleRise var(--dur, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .ambient-ocean-bubble {
+    .coast-ripple {
       position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      border: 2px solid rgba(11, 130, 175, 0.55);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.8), inset 0 0 10px rgba(135, 222, 248, 0.4);
+      will-change: transform, opacity;
+      animation: coastRippleOut 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes coastRippleOut {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    .coast-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #9ce8ff 60%, transparent 100%);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+      will-change: transform, opacity;
+      animation: coastSparkleFly var(--sdur, 0.75s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes coastSparkleFly {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      60% { opacity: 0.9; }
+      100% { transform: translate(calc(-50% + var(--dx, 20px)), calc(-50% + var(--dy, -24px))) scale(0); opacity: 0; }
+    }
+    .ambient-ocean-bubble {
+      position: absolute;
       bottom: -40px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 40;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.65) 0%, rgba(160,228,255,0.2) 65%, transparent 100%);
-      border: 1px solid rgba(255,255,255,0.4);
-      animation: ambientFloat var(--adur, 11s) linear infinite;
+      z-index: 1;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.68) 0%, rgba(160,228,255,0.22) 65%, transparent 100%);
+      border: 1px solid rgba(255,255,255,0.42);
+      animation: ambientFloat var(--adur, 12s) linear infinite;
     }
     @keyframes ambientFloat {
       0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
-      15% { opacity: 0.55; }
-      85% { opacity: 0.45; }
-      100% { transform: translateY(-108vh) translateX(var(--asway, 24px)) scale(1.1); opacity: 0; }
+      12% { opacity: 0.55; }
+      88% { opacity: 0.45; }
+      100% { transform: translateY(-2200px) translateX(var(--asway, 24px)) scale(1.1); opacity: 0; }
     }
     @keyframes bubbleRise {
       0% {
@@ -397,18 +428,49 @@
   `;
   document.head.appendChild(bubbleStyle);
 
-  // Subtle ambient rising ocean bubbles
-  for (let i = 0; i < 8; i++) {
-    const ab = document.createElement("span");
-    ab.className = "ambient-ocean-bubble";
-    const asize = 8 + Math.random() * 14;
-    ab.style.width = `${asize}px`;
-    ab.style.height = `${asize}px`;
-    ab.style.left = `${5 + Math.random() * 90}%`;
-    ab.style.setProperty("--adur", `${9 + Math.random() * 7}s`);
-    ab.style.setProperty("--asway", `${(Math.random() - 0.5) * 44}px`);
-    ab.style.animationDelay = `${-Math.random() * 12}s`;
-    document.body.appendChild(ab);
+  // Keep ambient rising bubbles strictly inside the underwater-zone
+  const underwaterZone = document.querySelector(".underwater-zone");
+  if (underwaterZone) {
+    for (let i = 0; i < 10; i++) {
+      const ab = document.createElement("span");
+      ab.className = "ambient-ocean-bubble";
+      const asize = 9 + Math.random() * 15;
+      ab.style.width = `${asize}px`;
+      ab.style.height = `${asize}px`;
+      ab.style.left = `${5 + Math.random() * 90}%`;
+      ab.style.setProperty("--adur", `${10 + Math.random() * 7}s`);
+      ab.style.setProperty("--asway", `${(Math.random() - 0.5) * 44}px`);
+      ab.style.animationDelay = `${-Math.random() * 14}s`;
+      underwaterZone.appendChild(ab);
+    }
+  }
+
+  function spawnCoastRipple(x, y) {
+    for (let r = 0; r < 2; r++) {
+      const rip = document.createElement("span");
+      rip.className = "coast-ripple";
+      const d = r === 0 ? 78 : 112;
+      rip.style.width = `${d}px`;
+      rip.style.height = `${d}px`;
+      rip.style.left = `${x}px`;
+      rip.style.top = `${y}px`;
+      rip.style.animationDelay = `${r * 0.12}s`;
+      document.body.appendChild(rip);
+      setTimeout(() => rip.remove(), 1150);
+    }
+    for (let i = 0; i < 7; i++) {
+      const sp = document.createElement("span");
+      sp.className = "coast-sparkle";
+      const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
+      const dist = 24 + Math.random() * 34;
+      sp.style.left = `${x}px`;
+      sp.style.top = `${y}px`;
+      sp.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      sp.style.setProperty("--dy", `${Math.sin(angle) * dist - 10}px`);
+      sp.style.setProperty("--sdur", `${0.6 + Math.random() * 0.3}s`);
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 950);
+    }
   }
 
   function spawnBubbles(x, y) {
@@ -437,6 +499,10 @@
 
   document.addEventListener("pointerdown", (e) => {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
-    spawnBubbles(e.clientX, e.clientY);
+    if (e.target.closest("#top")) {
+      spawnCoastRipple(e.clientX, e.clientY);
+    } else {
+      spawnBubbles(e.clientX, e.clientY);
+    }
   }, { passive: true });
 })();
