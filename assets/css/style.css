@@ -57,7 +57,7 @@ button, input, select { font: inherit; }
 }
 .head-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .brand { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-ko { font-family: "Gowun Batang", serif; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+.brand-ko { font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
 .brand-en { font-family: "Cormorant Garamond", serif; font-size: 10px; letter-spacing: 0.22em; color: var(--gold); margin-top: 2px; }
 .head-nav { display: flex; gap: 24px; font-size: 14px; color: rgba(255,255,255,0.82); }
 .head-nav a:hover { color: var(--gold-soft); }
@@ -106,37 +106,41 @@ button, input, select { font: inherit; }
   align-items: center;
 }
 .hero-editorial .hero-eyebrow {
-  font-family: "Cormorant Garamond", serif; letter-spacing: 0.22em; font-size: 12.5px;
-  color: #8c6a2b; font-weight: 700; margin-bottom: 14px;
+  font-family: "Cormorant Garamond", serif; letter-spacing: 0.24em; font-size: 13px;
+  color: #0b688c; font-weight: 700; margin-bottom: 14px;
 }
 .hero-editorial .hero-title {
-  font-family: "Gowun Batang", serif; font-size: clamp(32px, 4.4vw, 52px);
-  line-height: 1.22; margin: 0 0 18px; font-weight: 700; color: #181512;
+  font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-size: clamp(34px, 4.5vw, 54px);
+  line-height: 1.22; margin: 0 0 18px; font-weight: 800; color: #062236; letter-spacing: -0.035em;
 }
-.hero-editorial .hero-title em { font-style: normal; color: #a87b32; }
+.hero-editorial .hero-title em {
+  font-style: normal; color: #d63b1e;
+  background: linear-gradient(120deg, #c93318 0%, #ee5b28 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
 .hero-editorial .hero-sub {
-  font-size: clamp(15px, 1.6vw, 17px); color: #544d44; margin: 0 0 28px; line-height: 1.65;
+  font-size: clamp(15px, 1.5vw, 17px); color: #1d4257; margin: 0 0 32px; line-height: 1.65; font-weight: 500;
 }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
 .btn-dark {
   display: inline-flex; align-items: center; justify-content: center;
-  background: #181512; color: var(--gold-soft); font-weight: 700;
-  padding: 15px 26px; border-radius: 12px; font-size: 15px;
-  box-shadow: 0 10px 24px rgba(24, 21, 20, 0.16);
+  background: linear-gradient(135deg, #093957 0%, #062338 100%); color: #ffffff; font-weight: 700;
+  padding: 15px 28px; border-radius: 12px; font-size: 15px;
+  box-shadow: 0 10px 24px rgba(6, 35, 56, 0.25);
 }
-.btn-dark:hover { background: #2c2722; }
+.btn-dark:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .btn-ghost-dark {
   display: inline-flex; align-items: center; justify-content: center;
-  background: #fff; color: var(--ink-dark); border: 1px solid #d7cfc0;
-  padding: 15px 22px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  background: rgba(255,255,255,0.9); color: #062338; border: 1.5px solid #9fd2e5;
+  padding: 15px 24px; border-radius: 12px; font-size: 15px; font-weight: 700;
 }
-.btn-ghost-dark:hover { border-color: #181512; }
+.btn-ghost-dark:hover { border-color: #095c7d; background: #fff; }
 .hero-stats-light {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  border-top: 1px solid #dfd6c7; padding-top: 20px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  border-top: 1px solid rgba(11, 104, 140, 0.2); padding-top: 22px;
 }
-.hero-stats-light .stat-item strong { display: block; font-size: 18px; color: #8c6a2b; }
-.hero-stats-light .stat-item span { font-size: 12.5px; color: #686056; }
+.hero-stats-light .stat-item strong { display: block; font-size: 20px; font-weight: 800; color: #085c80; }
+.hero-stats-light .stat-item span { font-size: 12.5px; color: #274c61; font-weight: 500; }
 .hero-photo-frame {
   position: relative;
   border-radius: 24px;
