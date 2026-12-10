@@ -370,13 +370,20 @@ button, input, select { font: inherit; }
 /* Yield Guarantee — Official Luxury Certificate */
 .yield-box.yield-cert {
   position: relative;
-  background: linear-gradient(155deg, #fdfaf3 0%, #f7f1e3 100%);
+  background:
+    repeating-linear-gradient(135deg, rgba(201, 155, 82, 0.03) 0 1px, transparent 1px 8px),
+    linear-gradient(155deg, #fffdf9 0%, #faf3e4 52%, #f2e4c7 100%);
   border: 1.5px solid #c99b52;
-  outline: 1px solid rgba(201, 155, 82, 0.38);
+  outline: 1px solid rgba(184, 134, 58, 0.5);
   outline-offset: -10px;
   border-radius: 22px;
   padding: 36px 38px;
-  box-shadow: 0 28px 64px rgba(2, 12, 24, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 34px 68px -12px rgba(2, 12, 24, 0.52),
+    0 14px 28px -8px rgba(138, 102, 42, 0.22),
+    0 4px 0 rgba(196, 150, 74, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  transform: perspective(1200px) rotateX(0.6deg);
   display: block;
 }
 .cert-top-bar {
