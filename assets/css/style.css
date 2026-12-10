@@ -357,8 +357,7 @@ button, input, select { font: inherit; }
   background: rgba(8, 22, 38, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(243, 112, 33, 0.3);
-  border-left: 3.5px solid #f37021;
+  border: 1px solid rgba(243, 112, 33, 0.42);
   border-radius: 16px;
   padding: 18px 22px;
   box-shadow: 0 16px 36px rgba(2, 10, 20, 0.3);
