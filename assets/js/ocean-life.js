@@ -6,19 +6,12 @@
 
   let W = 0;
   let H = 0;
-  let dpr = 1;
-  let inView = true;
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      inView = entries[0].isIntersecting;
-    }, { rootMargin: "200px 0px" });
-    io.observe(container);
-  }
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   function resize() {
     const rect = container.getBoundingClientRect();
     W = Math.max(rect.width, 320);
-    H = Math.min(Math.max(window.innerHeight || 720, 480), 1080);
+    H = Math.max(rect.height, 800);
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -28,9 +21,9 @@
 
   // 1. Small Fish Schools (3 cohesive schools)
   const schools = [
-    { cx: W * 0.2, cy: H * 0.22, vx: 0.72, vy: 0.08, dir: 1, count: 10, color: "rgba(195, 240, 255, 0.72)" },
-    { cx: W * 0.8, cy: H * 0.48, vx: -0.64, vy: -0.06, dir: -1, count: 9, color: "rgba(155, 224, 248, 0.65)" },
-    { cx: W * 0.45, cy: H * 0.76, vx: 0.58, vy: 0.05, dir: 1, count: 10, color: "rgba(120, 208, 242, 0.58)" }
+    { cx: W * 0.2, cy: 260, vx: 0.72, vy: 0.08, dir: 1, count: 14, color: "rgba(195, 240, 255, 0.72)" },
+    { cx: W * 0.8, cy: 520, vx: -0.64, vy: -0.06, dir: -1, count: 12, color: "rgba(155, 224, 248, 0.65)" },
+    { cx: W * 0.45, cy: 980, vx: 0.58, vy: 0.05, dir: 1, count: 14, color: "rgba(120, 208, 242, 0.58)" }
   ];
   const smallFish = [];
   schools.forEach((s, si) => {
@@ -46,18 +39,18 @@
     }
   });
 
-  // 2. Large Majestic Fish & Manta Ray (all positioned within 100vh sticky viewport)
+  // 2. Large Majestic Fish & Manta Ray
   const bigFish = [
-    { type: "ray", x: W * 0.22, y: H * 0.30, vx: 0.65, vy: -0.06, size: 58, phase: 0, alpha: 0.38 },
-    { type: "fish", x: W * 0.78, y: H * 0.44, vx: -0.55, vy: 0.05, size: 38, phase: 1.4, alpha: 0.32 },
-    { type: "fish", x: W * 0.12, y: H * 0.64, vx: 0.48, vy: -0.04, size: 46, phase: 2.8, alpha: 0.30 },
-    { type: "fish", x: W * 0.88, y: H * 0.80, vx: -0.52, vy: 0.03, size: 42, phase: 4.1, alpha: 0.28 }
+    { type: "ray", x: -160, y: 740, vx: 0.65, vy: -0.14, size: 58, phase: 0, alpha: 0.34 },
+    { type: "fish", x: W + 140, y: 420, vx: -0.55, vy: 0.05, size: 38, phase: 1.4, alpha: 0.28 },
+    { type: "fish", x: -120, y: 1280, vx: 0.48, vy: -0.04, size: 46, phase: 2.8, alpha: 0.26 },
+    { type: "fish", x: W + 160, y: 1680, vx: -0.52, vy: 0.03, size: 42, phase: 4.1, alpha: 0.24 }
   ];
 
   // 3. Sea Turtles
   const turtles = [
-    { x: W * 0.16, y: H * 0.38, vx: 0.44, vy: -0.05, size: 34, phase: 0, alpha: 0.48 },
-    { x: W * 0.82, y: H * 0.72, vx: -0.38, vy: 0.04, size: 38, phase: 2.1, alpha: 0.42 }
+    { x: W * 0.15, y: 660, vx: 0.42, vy: -0.09, size: 32, phase: 0, alpha: 0.45 },
+    { x: W * 0.85, y: 1420, vx: -0.36, vy: -0.07, size: 38, phase: 2.1, alpha: 0.38 }
   ];
 
   // 4. Bottom Crabs (scurrying near lower section)
@@ -252,11 +245,11 @@
   let start = performance.now();
   let lastFrame = 0;
   function frame(now) {
-    if (document.hidden || !inView) {
+    if (document.hidden) {
       requestAnimationFrame(frame);
       return;
     }
-    if (now - lastFrame < 32) {
+    if (isMobile && now - lastFrame < 34) {
       requestAnimationFrame(frame);
       return;
     }
@@ -268,8 +261,6 @@
     schools.forEach((s) => {
       s.cx += s.vx;
       s.cy += s.vy + Math.sin(t * 0.8 + s.cx * 0.01) * 0.18;
-      if (s.cy < H * 0.14) { s.cy = H * 0.14; s.vy = Math.abs(s.vy); }
-      if (s.cy > H * 0.84) { s.cy = H * 0.84; s.vy = -Math.abs(s.vy); }
       if (s.dir > 0 && s.cx > W + 180) s.cx = -180;
       if (s.dir < 0 && s.cx < -180) s.cx = W + 180;
     });
@@ -285,10 +276,8 @@
     bigFish.forEach((f) => {
       f.x += f.vx;
       f.y += f.vy + Math.sin(t * 0.6 + f.phase) * 0.25;
-      if (f.y < H * 0.16) { f.y = H * 0.16; f.vy = Math.abs(f.vy); }
-      if (f.y > H * 0.84) { f.y = H * 0.84; f.vy = -Math.abs(f.vy); }
-      if (f.vx > 0 && f.x > W + 220) { f.x = -220; f.y = H * (0.2 + Math.random() * 0.62); }
-      if (f.vx < 0 && f.x < -220) { f.x = W + 220; f.y = H * (0.2 + Math.random() * 0.62); }
+      if (f.vx > 0 && f.x > W + 220) { f.x = -220; f.y = Math.min(H - 220, Math.max(280, f.y)); }
+      if (f.vx < 0 && f.x < -220) { f.x = W + 220; f.y = Math.min(H - 220, Math.max(280, f.y)); }
       if (f.type === "ray") drawMantaRay(f, t);
       else drawLargeFish(f, t);
     });
@@ -297,10 +286,8 @@
     turtles.forEach((tu) => {
       tu.x += tu.vx;
       tu.y += tu.vy + Math.sin(t * 0.9 + tu.phase) * 0.15;
-      if (tu.y < H * 0.18) { tu.y = H * 0.18; tu.vy = Math.abs(tu.vy); }
-      if (tu.y > H * 0.82) { tu.y = H * 0.82; tu.vy = -Math.abs(tu.vy); }
-      if (tu.vx > 0 && tu.x > W + 160) { tu.x = -160; tu.y = H * (0.22 + Math.random() * 0.56); }
-      if (tu.vx < 0 && tu.x < -160) { tu.x = W + 160; tu.y = H * (0.22 + Math.random() * 0.56); }
+      if (tu.vx > 0 && tu.x > W + 160) { tu.x = -160; tu.y = 500 + Math.random() * (H - 700); }
+      if (tu.vx < 0 && tu.x < -160) { tu.x = W + 160; tu.y = 500 + Math.random() * (H - 700); }
       drawTurtle(tu, t);
     });
 
