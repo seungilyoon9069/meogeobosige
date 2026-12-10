@@ -41,7 +41,7 @@
         origin: "러시아 직수입 · 특대 선별",
         tag: "프리미엄 · 선물용",
         desc: "압도적인 크기와 탱글한 식감. 중요한 날 식탁과 선물용으로 가장 많이 찾습니다. 2~4kg 구성.",
-        img: "assets/img/crab-king.jpg",
+        img: "assets/img/crab-king.jpg?v=63",
         priceText: "실시간 시세 · 스토어 확인",
         soldOut: false,
         links: {
