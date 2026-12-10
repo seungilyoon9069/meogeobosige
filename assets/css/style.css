@@ -179,7 +179,7 @@ button, input, select { font: inherit; }
   display: inline-block; font-family: "Cormorant Garamond", serif;
   letter-spacing: 0.2em; font-size: 12px; color: #8c6a2b; font-weight: 600; margin-bottom: 6px;
 }
-.sec-title { font-family: "GmarketSansBold", "Pretendard Variable", sans-serif; font-size: clamp(24px, 3.4vw, 34px); margin: 0 0 10px; letter-spacing: -0.02em; }
+.sec-title { font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-weight: 800; font-size: clamp(24px, 3.4vw, 34px); margin: 0 0 10px; letter-spacing: -0.03em; }
 .sec-desc { margin: 0; color: var(--ink-muted); font-size: 15px; }
 
 /* Products */
@@ -202,7 +202,7 @@ button, input, select { font: inherit; }
 }
 .product-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .prod-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.prod-head h3 { margin: 0; font-size: 20px; font-family: "GmarketSansBold", "Pretendard Variable", sans-serif; color: #062236; }
+.prod-head h3 { margin: 0; font-size: 20px; font-weight: 800; font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; color: #062236; letter-spacing: -0.02em; }
 .prod-origin { font-size: 12px; color: var(--ink-muted); }
 .prod-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
 .opt-group { display: flex; flex-direction: column; gap: 5px; }
@@ -284,7 +284,7 @@ button, input, select { font: inherit; }
   background: #fff; border: 1px solid var(--line-light); border-radius: 22px; padding: 34px;
   display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center;
 }
-.yield-copy h2 { font-family: "GmarketSansBold", "Pretendard Variable", sans-serif; font-size: clamp(23px, 2.9vw, 31px); margin: 6px 0 12px; color: #062236; }
+.yield-copy h2 { font-family: "Pretendard Variable", "Noto Sans KR", sans-serif; font-weight: 800; font-size: clamp(23px, 2.9vw, 31px); margin: 6px 0 12px; color: #062236; letter-spacing: -0.03em; }
 .yield-list { margin: 14px 0 0; padding-left: 18px; color: var(--ink-muted); font-size: 14px; }
 .yield-list li { margin-bottom: 6px; }
 .yield-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
