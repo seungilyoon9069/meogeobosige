@@ -605,7 +605,7 @@ body {
   position: relative;
   z-index: 1;
   background-color: transparent;
-  overflow: hidden;
+  overflow: clip;
 }
 .underwater-bg-sticky {
   position: sticky;
