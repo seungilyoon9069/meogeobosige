@@ -215,10 +215,10 @@ button, input, select { font: inherit; }
 .pill-btn.active { background: var(--ink-dark); color: var(--gold-soft); border-color: var(--ink-dark); font-weight: 700; }
 .price-row {
   margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line-light);
-  display: flex; align-items: baseline; justify-content: space-between;
+  display: flex; flex-direction: column; gap: 3px;
 }
 .price-unit { font-size: 12px; color: var(--ink-muted); }
-.price-val { font-size: 22px; font-weight: 800; color: var(--ink-dark); }
+.price-val { font-size: 17px; font-weight: 800; color: var(--ink-dark); letter-spacing: -0.02em; }
 .prod-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .btn-sub {
   background: #f2ede3; color: var(--ink-dark); border: 1px solid var(--line-light);
@@ -230,17 +230,17 @@ button, input, select { font: inherit; }
 }
 .btn-buy:disabled, .btn-sub:disabled { opacity: 0.45; cursor: not-allowed; }
 .channel-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.btn-naver {
-  background: #03c75a; color: #fff; border: none; border-radius: 11px;
-  padding: 12px 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+.btn-naver, .btn-coupang, .btn-karrot, .btn-tpirates {
+  color: #fff; border: none; border-radius: 10px;
+  padding: 11px 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+  white-space: nowrap; transition: filter .15s ease;
 }
-.btn-naver:hover { background: #02b350; }
-.btn-coupang {
-  background: #e61c24; color: #fff; border: none; border-radius: 11px;
-  padding: 12px 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
-}
-.btn-coupang:hover { background: #cc171e; }
-.btn-naver:disabled, .btn-coupang:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-naver { background: #03c75a; }
+.btn-coupang { background: #e61c24; }
+.btn-karrot { background: #ff6f0f; }
+.btn-tpirates { background: #1e4b9b; }
+.btn-naver:hover, .btn-coupang:hover, .btn-karrot:hover, .btn-tpirates:hover { filter: brightness(0.92); }
+.btn-naver:disabled, .btn-coupang:disabled, .btn-karrot:disabled, .btn-tpirates:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Facility & Videos */
 .facility-sec { background: var(--bg-dark); color: var(--ink-light); }

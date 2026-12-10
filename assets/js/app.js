@@ -17,8 +17,8 @@
         priceText: "실시간 시세 · 스토어 확인",
         soldOut: false,
         links: {
-          yoon: { naver: "", coupang: "" },
-          bonbu: { naver: "", coupang: "" }
+          yoon: { naver: "", coupang: "", karrot: "", tpirates: "" },
+          bonbu: { naver: "", coupang: "", karrot: "", tpirates: "" }
         }
       },
       {
@@ -31,8 +31,8 @@
         priceText: "실시간 시세 · 스토어 확인",
         soldOut: false,
         links: {
-          yoon: { naver: "", coupang: "" },
-          bonbu: { naver: "", coupang: "" }
+          yoon: { naver: "", coupang: "", karrot: "", tpirates: "" },
+          bonbu: { naver: "", coupang: "", karrot: "", tpirates: "" }
         }
       },
       {
@@ -45,8 +45,8 @@
         priceText: "실시간 시세 · 스토어 확인",
         soldOut: false,
         links: {
-          yoon: { naver: "", coupang: "" },
-          bonbu: { naver: "", coupang: "" }
+          yoon: { naver: "", coupang: "", karrot: "", tpirates: "" },
+          bonbu: { naver: "", coupang: "", karrot: "", tpirates: "" }
         }
       }
     ],
@@ -124,11 +124,18 @@
     b.addEventListener("click", () => closeModal(b.dataset.close));
   });
 
+  const CH_LABELS = {
+    naver: "스마트스토어",
+    coupang: "쿠팡",
+    karrot: "당근마켓",
+    tpirates: "인어교주해적단"
+  };
+
   function renderProducts() {
     const grid = document.getElementById("productGrid");
     if (!grid) return;
     grid.innerHTML = state.products.map((p) => {
-      const ch = (p.links && p.links[sellerKey]) || { naver: "", coupang: "" };
+      const ch = (p.links && p.links[sellerKey]) || { naver: "", coupang: "", karrot: "", tpirates: "" };
       return `
         <article class="product-card">
           <div class="product-thumb">
@@ -150,10 +157,16 @@
 
             <div class="channel-btns">
               <button type="button" class="btn-naver" data-go="naver" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
-                N 스마트스토어 구매 ${ch.naver ? "→" : ""}
+                N 스마트스토어 ${ch.naver ? "→" : ""}
               </button>
               <button type="button" class="btn-coupang" data-go="coupang" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
-                쿠팡에서 구매 ${ch.coupang ? "→" : ""}
+                쿠팡 구매 ${ch.coupang ? "→" : ""}
+              </button>
+              <button type="button" class="btn-karrot" data-go="karrot" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
+                당근마켓 ${ch.karrot ? "→" : ""}
+              </button>
+              <button type="button" class="btn-tpirates" data-go="tpirates" data-pid="${p.id}" ${p.soldOut ? "disabled" : ""}>
+                인어교주해적단 ${ch.tpirates ? "→" : ""}
               </button>
             </div>
           </div>
@@ -167,12 +180,13 @@
         const channel = btn.dataset.go;
         const prod = state.products.find((x) => x.id === pid);
         const url = prod?.links?.[sellerKey]?.[channel] || "";
+        const chName = CH_LABELS[channel] || channel;
 
         state.clicks.unshift({
           at: new Date().toISOString(),
           seller: sellerLabel,
           product: prod.name,
-          channel: channel === "naver" ? "스마트스토어" : "쿠팡"
+          channel: chName
         });
         if (state.clicks.length > 300) state.clicks.length = 300;
         saveState();
@@ -180,7 +194,6 @@
         if (url && /^https?:\/\//i.test(url)) {
           window.open(url, "_blank", "noopener");
         } else {
-          const chName = channel === "naver" ? "네이버 스마트스토어" : "쿠팡";
           document.getElementById("storeNoticeTitle").textContent = `${prod.name} · ${chName}`;
           document.getElementById("storeNoticeBody").innerHTML = `
             <p style="margin:0;">현재 <strong>${prod.name} ${chName}</strong> 상품 링크를 연결 중입니다.</p>
@@ -243,8 +256,12 @@
               <label class="field"><span>품절 여부</span><select data-psold="${idx}"><option value="0" ${!p.soldOut ? "selected" : ""}>판매중</option><option value="1" ${p.soldOut ? "selected" : ""}>품절</option></select></label>
               <label class="field full"><span>윤승일 팀장 · 스마트스토어 URL</span><input data-yn="${idx}" value="${p.links?.yoon?.naver || ""}" placeholder="https://smartstore.naver.com/..."></label>
               <label class="field full"><span>윤승일 팀장 · 쿠팡 URL</span><input data-yc="${idx}" value="${p.links?.yoon?.coupang || ""}" placeholder="https://www.coupang.com/..."></label>
+              <label class="field full"><span>윤승일 팀장 · 당근마켓 URL</span><input data-yk="${idx}" value="${p.links?.yoon?.karrot || ""}" placeholder="https://www.daangn.com/..."></label>
+              <label class="field full"><span>윤승일 팀장 · 인어교주해적단 URL</span><input data-yt="${idx}" value="${p.links?.yoon?.tpirates || ""}" placeholder="https://www.tpirates.com/..."></label>
               <label class="field full"><span>본부장님(?ref=bonbu) · 스마트스토어 URL</span><input data-bn="${idx}" value="${p.links?.bonbu?.naver || ""}" placeholder="https://smartstore.naver.com/..."></label>
               <label class="field full"><span>본부장님(?ref=bonbu) · 쿠팡 URL</span><input data-bc="${idx}" value="${p.links?.bonbu?.coupang || ""}" placeholder="https://www.coupang.com/..."></label>
+              <label class="field full"><span>본부장님(?ref=bonbu) · 당근마켓 URL</span><input data-bk="${idx}" value="${p.links?.bonbu?.karrot || ""}" placeholder="https://www.daangn.com/..."></label>
+              <label class="field full"><span>본부장님(?ref=bonbu) · 인어교주해적단 URL</span><input data-bt="${idx}" value="${p.links?.bonbu?.tpirates || ""}" placeholder="https://www.tpirates.com/..."></label>
             </div>
             <button type="button" class="btn-mini primary" data-psave="${idx}">저장 및 반영</button>
           </div>
@@ -282,11 +299,15 @@
         state.products[i].links = {
           yoon: {
             naver: body.querySelector(`[data-yn="${i}"]`).value.trim(),
-            coupang: body.querySelector(`[data-yc="${i}"]`).value.trim()
+            coupang: body.querySelector(`[data-yc="${i}"]`).value.trim(),
+            karrot: body.querySelector(`[data-yk="${i}"]`).value.trim(),
+            tpirates: body.querySelector(`[data-yt="${i}"]`).value.trim()
           },
           bonbu: {
             naver: body.querySelector(`[data-bn="${i}"]`).value.trim(),
-            coupang: body.querySelector(`[data-bc="${i}"]`).value.trim()
+            coupang: body.querySelector(`[data-bc="${i}"]`).value.trim(),
+            karrot: body.querySelector(`[data-bk="${i}"]`).value.trim(),
+            tpirates: body.querySelector(`[data-bt="${i}"]`).value.trim()
           }
         };
         saveState();
